@@ -2,7 +2,7 @@
 layout: ../layouts/CinematicLayout.astro
 title: "Is Anthropic Experimenting on You? How to Find Out and What It Could Mean for Your Sessions"
 short_title: "Is Anthropic Experimenting on You?"
-description: "Claude Code writes the server experiment a session runs under into its transcript, and keeps the current assignment for each model on your computer. I show where to look, then compare the 17 of my Claude Code sessions that ran under an experiment with the 112 that ran under none. My friction leaned lower in the experiment sessions, by an amount that shuffled labels match about one time in twenty, and harness rejections were less frequent. On a second computer, experiment sessions had more friction. The experiment ids say nothing about what was being tested."
+description: "Claude Code writes the server experiment a session runs under into its transcript, and keeps the current assignment for each model on your computer. I show where to look, then compare the 17 of my Claude Code sessions that ran under an experiment with the 112 that ran under none. My friction leaned lower in the experiment sessions, by an amount that shuffled labels match about one time in twenty, and harness rejections were less frequent. On a second computer, experiment sessions had more friction, though there the experiment and the model could not be told apart. The experiment ids say nothing about what was being tested."
 category: "AI Evaluation & Safety"
 subcategory: "Behavioral Evaluation"
 format: "CASE STUDY"
@@ -23,7 +23,7 @@ Companies that serve a model to millions of people test changes on some of them 
 
 There is one. Claude Code records the server-side experiment each session runs under, in the session's own transcript, and keeps the current assignment for each model in a settings file on your computer. Neither is documented as far as I know, and both are opaque ids with no description of what is being tested. You can tell when a session was in an experiment and nothing about what the experiment was. That is enough to set the experiment sessions beside the rest and see whether anything measurable differed, and I did that with my own.
 
-In my Claude Code sessions from late August to November 30, 2026, 17 of 129 sessions ran under one of eight experiment ids, and 112 ran under none. My friction leaned lower in the experiment sessions (an odds ratio of 0.71, with a 95% interval from 0.49 to 1.01), the harness rejected Claude's tool calls less often, and the other measures of Claude's work did not differ by a margin I can measure, with intervals that leave room for moderate changes either way. Seventeen sessions are a small sample. When I shuffled the experiment labels across sessions of the same model, a lean as large as the real one came up in 16 of 300 shuffles. On a second computer, where I use Claude Code from a terminal, experiment sessions had more friction.
+In my Claude Code sessions from late August to November 30, 2026, 17 of 129 sessions ran under one of eight experiment ids, and 112 ran under none. My friction leaned lower in the experiment sessions (an odds ratio of 0.71, with a 95% interval from 0.49 to 1.01), the harness rejected Claude's tool calls less often, and the other measures of Claude's work did not differ by a margin I can measure, with intervals that leave room for moderate changes either way. Seventeen sessions are a small sample. When I shuffled the experiment labels across sessions of the same model, a lean as large as the real one came up in 16 of 300 shuffles. On a second computer, where I use Claude Code from a terminal, experiment sessions had more friction, though there every experiment message was on Opus and the experiment and the model could not be told apart.
 
 I define the friction measure, and study everything else that went with it, in [Is the Apology a Canary?](/claude-session-friction/), and the weeks before a new model in [Is Anthropic Nerfing Their Models Pre-Release?](/claude-before-a-release/).
 
@@ -39,7 +39,7 @@ Three places on your own computer say something about experiments, and they reco
 - **The cached assignment for each model.** Claude Code's settings file in your home folder (`~/.claude.json`, used by the desktop app and the terminal client alike) holds a `clientDataCacheSlots` entry for each model, and inside it an `atis` value. That value is the experiment the next session on that model will latch. It is the one place to see an assignment before a session starts, and it can differ by model. As I write this, my cache shows no experiment on Opus 5.5 and an experiment on Sonnet 5.5.
 - **Client feature flags.** The same settings file holds `cachedExperimentData`, a short list of named client experiments with a variation number each (13 on my machine today), and `cachedGrowthBookFeatures`, a long list of feature flags (about 1,500). These govern the app itself (interface choices, defaults, which tools are offered) and are a separate layer from the `atis` experiment on the model. Over one day of snapshots, about 70 of those flag values changed and I was enrolled in two new client experiments.
 
-A few lines of Python read the first two. The script below counts, for each experiment id your transcripts latched, the sessions it appears in and the dates of the first and last, and then prints the newest cached assignment for each model on the account you are signed in to. It reads local files only, and it prints ids, model names and dates and leaves out your account details. It counts every session, including short ones I leave out of the study, so on my machine its counts run a little higher than the table below.
+A few lines of Python read the first two. The script below counts, for each experiment id your transcripts latched, the sessions it appears in and the start dates of the first and last of them, and then prints the newest cached assignment for each model on the account you are signed in to. It reads local files only, and it prints ids, model names and dates and leaves out your account details. It counts every session, including short ones I leave out of the study, so on my machine its counts run a little higher than the table below.
 
 ```
 import glob, json, os, collections
@@ -74,7 +74,7 @@ for model, slot in sorted(newest.items()):
 
 The field names are not a published interface and could change with any client release. If the script finds nothing, the client you are on may record the latch somewhere else.
 
-I also added the cached assignment to the line Claude Code prints when a session starts, so that I see it each time, and a small monitor writes each session's assignment to a log. The log is two days old, too young to show how often an assignment changes. The transcripts show it better, and in mine each id appeared on a handful of days.
+I also added the cached assignment to the line Claude Code prints when a session starts, so that I see it each time, and a small monitor writes each session's assignment to a log. The log is a day old, too young to show how often an assignment changes. The transcripts show it better, and in mine each id appeared on a handful of days.
 
 </Band>
 
@@ -82,7 +82,7 @@ I also added the cached assignment to the line Claude Code prints when a session
 
 ## 2. My experiment sessions
 
-The frame is my Claude Code messages with a served model and a recorded experiment status, 2,031 messages in 129 sessions from August 24 to November 30, 2026. Of those, 214 messages in 17 sessions carry an experiment id. No session switched between an id and none partway through.
+The frame is my Claude Code messages with a served model and a recorded experiment status, 2,031 messages in 129 sessions from August 24 to November 30, 2026. Of those, 214 messages in 17 sessions carry an experiment id. No session switched between an id and none partway through. One row, v1.c, is two long ids that share their opening characters, each in one session on the same day; I count them as one.
 
 <Figure src="/assets/claude-server-experiments/exp_timeline.png" alt="A timeline from September to December 2026 with one row for each of eight experiment ids and one for sessions with no experiment. Each id appears on one to five days, most within a week, between mid-September and mid-November, on Opus, Fable and Sonnet models. Grey dots for sessions with no experiment run across the whole period." caption="Figure 1. The days my Claude Code sessions ran under each experiment id, coloured by model family. Ids are cut to their first four characters." />
 
@@ -151,7 +151,7 @@ In my desktop-app sessions, I could not find anything that was worse in experime
 
 ## What I took from it
 
-I started this suspecting that experiments were behind my bad weeks. Since late August I can see every session that ran under a server experiment, and on this computer those sessions had no more friction than the rest. Knowing where the record is has been more useful than any single estimate here. When a session feels off, I can check in a few seconds whether it latched an experiment, and you can too.
+I started this suspecting that experiments were behind my bad weeks. Since late August I can see every session that ran under a server experiment, and on this computer those sessions had a lower raw friction rate than the rest, with a modeled difference that just reaches no difference. Knowing where the record is has been more useful than any single estimate here. When a session feels off, I can check in a few seconds whether it latched an experiment, and you can too.
 
 If you keep your transcripts, I would like to know whether your experiment sessions look like mine.
 
