@@ -253,6 +253,8 @@ input[type=range]::-webkit-slider-runnable-track {
   padding:var(--space-6) 2.25rem 1.75rem; transition:filter .35s var(--ease-std);
 }
 .band--dark .figure .frame, .band--ink .figure .frame { background:#0A0A0A; border-color:var(--graphite); }
+/* Raster figures (PNG) carry their pixel size; keep them inside the frame. */
+.figure .frame img { max-width:100%; height:auto; }
 .figure .cap {
   font-family:var(--mono); font-size:0.6875rem; letter-spacing:0.18em; text-transform:uppercase;
   color:var(--ink-3); margin-top:0.875rem; max-width:80ch;

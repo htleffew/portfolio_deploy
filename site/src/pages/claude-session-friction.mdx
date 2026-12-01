@@ -1,0 +1,450 @@
+---
+layout: ../layouts/CinematicLayout.astro
+title: "Is the Apology a Canary? How Apologies Relate to Friction in Claude Code Sessions"
+short_title: "Is the Apology a Canary?"
+description: "I suspected that server experiments or unlabeled model variants were making some of my Claude sessions worse, so I measured friction in nine months of my own transcripts. Sessions tagged with a server experiment had no more friction than the rest, compactions leaned toward less, and a change of model in mid-session leaned toward more. Friction differed by Claude version and stepped up in June, and it differed by type of work and by programming language no more than chance would produce. At Claude's first apology or \"you're right\" in a session, my friction stepped up in a fit that weights messages equally, a step whose interval includes 1 once one long session is set aside and which is absent when sessions are counted equally. I could not show that its tool work improved, and I found no benefit from handing the work to a fresh session."
+category: "AI Evaluation & Safety"
+subcategory: "Behavioral Evaluation"
+format: "CASE STUDY"
+author: "Dr. Heather Leffew"
+tags: ["Behavioral Evaluation", "Human-AI Interaction", "Generalized Estimating Equations", "Linguistic Analysis", "Agentic Coding", "Measurement Validity"]
+visual: ""
+scripts: []
+---
+import Band from '../components/Band.astro';
+import Figure from '../components/Figure.astro';
+import ApaReferences from '../components/ApaReferences.astro';
+
+<Band theme="paper" spine="The suspicion" section="The suspicion">
+
+## The suspicion
+
+By November I had a theory about Claude. I use it for much of my work, in sessions where I ask for something, Claude works for a while with its tools, and I respond to what it did. Some of those sessions go well and some go badly on the same model at the same settings, and in the bad ones Claude stops following rules it followed an hour earlier or misreads a request it would have understood the day before. I suspected that server-side experiment groups, or unlabeled variants of the model I had asked for, were behind the difference. If you work with a coding agent every day you may have formed a similar suspicion, since a bad session feels like evidence and there is no control session to hold it against.
+
+I had nine months of transcripts on my own computer, so I measured it, on 3,881 of my messages in 309 sessions between March 6 and November 30, 2026. I counted a message of mine as friction when I had cut Claude off in the middle of a reply or had used one of the phrases I use when something has gone wrong.
+
+Most of what I had blamed found no support. Sessions tagged with a server experiment had no more friction than the rest in my desktop sessions and leaned toward less, though a smaller set of CLI sessions points the other way. Sessions with more compactions (the app replacing a long conversation with a summary) leaned toward less friction. The effort setting made no difference I could see. One suspect leaned toward more friction, a change of model earlier in the same session. Its interval clears 1 in my Claude Code sessions, and across all sessions once two uninformative words are taken off my phrase list. I cannot tell whether the change or the trouble came first, and in a second, smaller set of sessions from another computer the same term points the other way. I had no way to test for unlabeled variants directly. Friction also differed by the Claude version, and it stepped up in June for reasons I have not found. By the type of work and by the programming language, it differed no more than chance would produce.
+
+What I came to care about most is what happens after Claude says "you're right". My rule had been that once Claude starts apologizing, the session is going bad and it is time to open a new one. The first half of that rule has modest support. At Claude's first apology or "you're right" in a session, my friction stepped up (odds ratio 1.27, 95% interval 1.01 to 1.59). A step that large was uncommon when I measured from a randomly placed message. It is also fragile. Without the one session that contributes the most messages the estimate barely moves, to 1.22, and its interval then includes 1 (0.96 to 1.56). Counting each session once, friction fell afterward in more sessions than it rose (31 against 23). I could not show that Claude's tool work improved after it. For the second half I found no support. On the 12 occasions where I handed work to a new session and could compare, my friction was no lower, though 12 is too few to rule out a benefit. I asked these questions after I had seen the first results, so they are exploratory.
+
+In an earlier piece on service conversations, [The Helper's Language as an Early Indicator](/helper-language-signal/), I described how the person helping often signals trouble before the customer complains. Here I am the customer and Claude is the helper, and Claude's first concession turned out to be a weak signal of that kind.
+
+</Band>
+
+<Band theme="dark" spine="1. What counts as friction" section="1. What counts as friction">
+
+## 1. What counts as friction
+
+**My own friction** is the outcome I fixed before running any test. A message of mine counts when either of two things is true.
+
+- **An interrupt.** I stopped the reply Claude was writing and sent this message in its place (130 messages). Cowork, one of the two applications in the data, records no interrupts, so all 130 are in Claude Code.
+- **A phrase from my list.** When a session is going badly I get pointed long before I get emotional. So I wrote down 62 words and phrases that are ordinary in speech and that I use with a coding agent mostly when something has gone wrong ("why", "really", "how", "no", "feel" and "feels like" are six of them). Matching is on whole words, longest phrase first, and every phrase has equal weight.
+
+By that definition 39.2 of every 100 of my messages are friction. The measure has three weak points.
+
+- The list is my own account of how I sound, and I did not hand-rate a sample of messages against it.
+- Its two most used entries, "how" (440 uses) and "no" (349), turned out to tell me nothing about what Claude does next. With both taken off the list the rate is 29.9 per 100, so about a quarter of what I count as friction (361 of 1,521 messages) rests on those two words alone.
+- A longer message has more room for a listed phrase, so the length of my message is tangled up with the outcome.
+
+**A concession** is what I call a reply in which Claude gives ground. Markers such as "you're right", "I apologize", "my mistake", "I was wrong", "I should have", "good catch" and "fair point" count anywhere in the reply, and markers such as "understood", "got it" and "noted" count only when the reply opens with them. I did not hand-check these markers either, and a marker such as "I should have" in the middle of a long reply can be Claude noting a missed step of its own. Claude conceded to 614 of my messages (15.8 per 100), in 171 of the 309 sessions. I sorted the 572 conceding replies whose text I kept, and fewer than a third are apologies in the plain sense.
+
+| What the reply held | Replies | Share | My message already carried friction |
+| --- | --- | --- | --- |
+| An apology or an admission of fault ("sorry", "I was wrong", "I should have", "I missed") | 163 | 28% | 56% |
+| "You're right" or "you are correct", with no admission | 225 | 39% | 57% |
+| Another form of agreement ("good catch", "fair point") | 44 | 8% | 50% |
+| Only an opening acknowledgment ("understood", "got it", "noted") | 140 | 24% | 38% |
+
+So I say "concession" for the whole set. The first three rows follow my friction more often than the 39% at which any message of mine carries it, and the bare acknowledgments do not. The remaining 42 were replies to the last message of a session, whose text is not in my working files.
+
+Partway through the study I added the concession as a third sign of friction, because my most frustrated messages tend to sit right before a reply that says "you're right". Counting it raises the friction rate from 39.2 to 46.9 per 100. That change came after the plan, and it puts Claude's own wording inside the outcome, so I name the outcome with each result and give both where I have them. For the session-level tests, the mediation, the interactions, the change point and the features of Claude's replies I have only the version with concessions counted, and rerunning those on my own friction is the first thing I would do next. Every result in sections 8 and 9 uses my own friction, so that a concession is never counted as its own consequence.
+
+I kept one more outcome that my wording cannot produce. For the **list-independent outcome** I looked only at what happened right after my message, whether Claude conceded or I cut its next reply off. It is true for 17.8% of the 3,751 messages that are not themselves interrupts. If you build a friction measure from your own vocabulary, it helps to keep one outcome like that and to test the vocabulary against it.
+
+I wrote the analysis plan after I had seen the descriptive charts and before I ran any test. It covered the session conditions, the version comparison, mediation, the session-level tests, the weekly change point and the features of Claude's replies. The concession sign, the day-by-day scan for a step, the held-out prediction, the sentiment comparison, the coding of work types and everything about what follows a concession came afterward. All text processing ran on my own computer or inside Claude sessions of my own, and the numbers I give are counts, rates and model estimates.
+
+</Band>
+
+<Band theme="paper" spine="2. The transcripts" section="2. The transcripts, and four ways I misread them">
+
+## 2. The transcripts, and four ways I misread them
+
+The transcripts come from my personal computer, where I use Claude through Anthropic's desktop app in two modes. Cowork is the app's agent for general work and Claude Code is its coding agent. There are 1,538 of my messages in 134 Cowork sessions and 2,343 in 175 Claude Code sessions, frozen at 23:00 UTC on November 30 so that a rerun reads the same records. All of my work through June ran in Cowork. My first Claude Code session is on July 5, and from August on nearly everything is Claude Code.
+
+I count a message as mine when it has 300 words or fewer. Anything longer I treat as a paste and leave out, which also drops the occasional long dictated message. Each message is tied to the reply before it, by which I mean everything Claude did since my previous counted message. Subagent transcripts, the automated calls one of my own tools makes, and my claude.ai web and mobile chats are left out. A served model is recorded for 3,619 of the messages, in 278 sessions, and every comparison between versions uses those.
+
+I misread the raw files four times before the numbers settled.
+
+- **Copies.** Claude Code and Cowork write earlier records into a transcript again when a session is resumed or reloaded, under the same record id. Of the message records I had counted, 41% were copies, and the session I had been calling my 1,854-message session holds 325. Forking a session can also copy records into a new file. I now read files oldest first by creation time and count a record only the first time its id appears anywhere.
+- **One name for every Cowork session.** Every Cowork transcript is named `audit.jsonl`, so my first build treated all of Cowork as a single session, which broke the session clustering and every within-session test. The session id now comes from the folder the file sits in.
+- **Timestamps in a second field.** Older Cowork records keep their time in `_audit_timestamp`. With only the usual field read, 1,186 messages had no time and dropped out of every regression. With the fallback read, the history starts on March 6, six weeks earlier than my first build had it.
+- **Messages that open with an app tag.** I had dropped every user record that begins with a tag, because task notices, slash-command echoes, scheduled tasks and CI events look that way and none of them are mine. About 94 of my real messages also begin with a tag, since the app puts a system reminder, a paste, an upload or artifact context in front of my words in the same record. I now strip the wrapper and keep the message; 37 came back, and the rest were over 300 words.
+
+Three smaller rules came from the same reading of the records.
+
+- Eleven prompts came from SDK callers or automatic continuation, and I excluded them.
+- When I interrupt and then type, with nothing from Claude in between, I count the two as one message, flagged as an interrupt and tied to the reply I cut off.
+- A message with three or more lines that start with a bullet, a number or a quote mark has those lines removed before any phrase is matched, since a pasted list of rules is full of words like "no" that I did not type in frustration.
+
+</Band>
+
+<Band theme="dark" spine="3. What I had blamed" section="3. What I had blamed">
+
+## 3. What I had blamed
+
+Four session conditions were on my list of suspects.
+
+- A **compaction** happens when a long session nears the limit of the model's context and the app replaces the earlier conversation with a summary.
+- The **effort setting** is how much reasoning Claude is asked to spend. I ran sessions at medium and at high.
+- A **model change** means a different model answered earlier in the same session.
+- A **latched experiment** is my name for a session that Claude Code tagged with a server-side experiment id. Since the client began recording that field, each session is marked with an id or marked as having none; 214 of my messages in 17 sessions carry an id, 1,817 in 112 sessions are marked as having none, and 175 in 26 sessions predate the field.
+
+I read the serving record directly first. Since October 12 the Claude Code transcripts have recorded the model I requested beside the model that served each response, and the two matched on every response that has both. No response carried a variant label. A variant served under the same name would leave no label, and I have no direct test for one. The nearest thing I have is indirect. For Opus 5.5, the version I used most, weekly output speed stayed between 78 and 98 tokens per second from mid-October through November, and tool calls that the harness (the app's own code that runs Claude's tools) rejected as malformed stayed at or below 0.6 per 100. Other versions ran at other speeds, and I did not test any of those series for a break.
+
+For the conditions themselves I fit a logistic generalized estimating equation (GEE). Messages inside one session resemble each other, and a plain logistic regression would treat every message as an independent observation and report intervals that are too narrow. A GEE with sessions as clusters, an exchangeable working correlation and robust standard errors widens them (Liang & Zeger, 1986). For message j in session i,
+
+```
+logit Pr(F_ij = 1) = β0 + Σ_m β_m · Version_ij(m) + β_c · log(1 + compactions_ij)
+                     + β_s · changed_ij + β_p · Cowork_i + f(position_ij) + g(day_ij)
+```
+
+where Version is the Claude version that wrote the reply before the message, with Opus 5.5 as the reference and versions under 100 of my messages pooled as Other, and f and g are B-splines with 3 degrees of freedom, so that "later in a session" and "later in the year" each get a curve of their own. Compactions enter as log(1 + count), so their odds ratio is for one unit on that scale, about the step from none to two. A second fit on Claude Code alone (2,206 messages) adds the effort setting and experiment status. I give odds ratios, where 1 means no difference and 2 means twice the odds of friction.
+
+<Figure src="/assets/claude-session-friction/session_terms.png" alt="A chart of five session conditions as odds ratios for friction, each on two outcomes. On my own friction, compactions are 0.82, a model change earlier in the session 1.27, medium against high effort 1.08, a latched server experiment 0.72 and Cowork against Claude Code 0.72. With concessions counted they are 0.90, 1.13, 1.07, 0.77 and 0.61. Every interval includes 1." caption="Figure 1. Session conditions as odds ratios for friction, with 95% intervals, on my own friction and with Claude's concessions counted as a third sign." />
+
+On my own friction, none of the four suspects clearly raised it across all sessions. In Claude Code alone, one did and one went the other way.
+
+- **A latched experiment** leaned toward less friction, at 0.72 (95% interval 0.51 to 1.01).
+- **Compactions** leaned toward less friction across all sessions (0.82, 0.66 to 1.02) and went with less in Claude Code alone (0.80, 0.66 to 0.96).
+- **Effort** made no difference I could see (1.08, 0.84 to 1.38), though that interval leaves room for an increase of a third.
+- **A model change** earlier in the session leaned toward more friction across all sessions (1.27, 0.96 to 1.67) and went with more in Claude Code alone (1.33, 1.03 to 1.72).
+
+Because "how" and "no" make up a quarter of the outcome and tell me nothing about what Claude does next, I refit the same terms with those two words off the list and the working correlation unchanged. Both leanings firmed up. The odds ratio for a model change is 1.35 (1.01 to 1.82) across all sessions and 1.54 (1.17 to 2.02) in Claude Code. For compactions it is 0.79 (0.63 to 0.98) and 0.74 (0.59 to 0.92), for a latched experiment 0.73 (0.51 to 1.06) and for effort 1.20 (0.89 to 1.63).
+
+I read the model-change result with care. Since October 12, where the requested and serving models are both recorded and always match, a change of model within a session is a change in the model requested, a switch made on my side of the app. Most of the model changes in my data came before that date, and for those I am assuming the same. Switching models is something I may do because a session is already going badly, and I cannot tell from the transcripts which came first.
+
+With concessions counted as a third sign, every interval includes 1 (compactions 0.90, a model change 1.13, effort 1.07, a latched experiment 0.77). On that same outcome the session-level tests found nothing. In the 30 sessions with five or more of my messages on each side of their first compaction, friction did not differ before and after (Wilcoxon signed-rank p = .78). Among the 70 Claude Code sessions since mid-September with five or more messages and a recorded experiment status, the 12 latched sessions did not differ from the rest (Mann-Whitney p = .26).
+
+I also asked, again with concessions counted, whether compactions might act indirectly, through the size of Claude's reply (its output tokens) or through Claude's earlier reasoning being dropped from the context it sees, using the product of two coefficients (MacKinnon et al., 2002) with an interval from 2,000 bootstrap resamples of whole sessions. Across all versions neither path was distinguishable from zero (through reply size 0.009, 95% interval −0.010 to 0.057; through dropped reasoning −0.006, −0.063 to 0.014). In Opus sessions alone the path through reply size just cleared zero (0.022, 0.0002 to 0.085).
+
+Of three interactions I tested, one reached p = .026 uncorrected. Version family (Opus, Sonnet or Fable) by experiment status gave χ² = 7.29 on 2 df; in Opus sessions a latched experiment went with lower friction, and in Fable sessions with slightly higher. The other two were nowhere near (family by compactions p = .28, effort by compactions p = .71).
+
+So the half of my suspicion that I could test, that server experiments were making sessions worse, found no support in these sessions. The 17 latched sessions were not assigned at random, a noisy outcome biases every estimate toward 1, and in my smaller set of CLI sessions (section 11) the same term points the other way. The other half, unlabeled variants of a model, I could not test at all.
+
+Before any of the data fixes, working from a rough list of correction phrases and one very long session, I had concluded that compactions and model changes doubled my friction. I dropped the claim the same day, once I saw how much of it rested on that list and that session. It is an easy mistake to walk into, since a long session compacts more and has more of everything in it.
+
+</Band>
+
+<Band theme="paper" spine="4. The Claude version" section="4. The Claude version">
+
+## 4. The Claude version
+
+The same regression gives an odds ratio for each Claude version against Opus 5.5, the version I used most.
+
+| Version | My messages | My own friction per 100, raw | Odds ratio, my own friction | Odds ratio, concessions counted |
+| --- | --- | --- | --- | --- |
+| Opus 5.5 | 1,136 | 41.2 | reference | reference |
+| Opus 4.8 | 1,081 | 34.3 | 1.86 (1.22 to 2.86) | 1.63 (1.06 to 2.51) |
+| Fable 5.1 | 303 | 48.8 | 1.55 (1.18 to 2.05) | 1.63 (1.26 to 2.12) |
+| Opus 5 | 222 | 50.0 | 1.92 (1.27 to 2.90) | 1.85 (1.20 to 2.84) |
+| Fable 5 | 205 | 40.5 | 1.43 (0.96 to 2.14) | 0.99 (0.67 to 1.47) |
+| Sonnet 4.6 | 175 | 30.9 | 1.99 (1.10 to 3.61) | 1.43 (0.79 to 2.59) |
+| Opus 4.6 | 157 | 35.7 | 4.05 (2.49 to 6.59) | 3.55 (1.89 to 6.66) |
+| Sonnet 5.5 | 129 | 44.2 | 1.47 (1.03 to 2.11) | 1.43 (1.01 to 2.01) |
+| Sonnet 5 | 114 | 37.7 | 0.91 (0.54 to 1.55) | 0.93 (0.56 to 1.53) |
+| Other (three versions pooled) | 97 | 38.1 | 1.80 (1.11 to 2.92) | 1.95 (1.30 to 2.91) |
+
+<Figure src="/assets/claude-session-friction/models.png" alt="A chart of friction odds ratios against Opus 5.5 for nine Claude versions, each on two outcomes. On my own friction, Opus 4.6 is 4.05, Sonnet 4.6 1.99, Opus 5 1.92, Opus 4.8 1.86, pooled other versions 1.80, Fable 5.1 1.55, Sonnet 5.5 1.47, Fable 5 1.43 and Sonnet 5 0.91. With concessions counted the same versions are 3.55, 1.43, 1.85, 1.63, 1.95, 1.63, 1.43, 0.99 and 0.93." caption="Figure 2. Friction by the Claude version that wrote the reply before my message, as odds ratios against Opus 5.5 with 95% intervals." />
+
+On my own friction, seven of the nine comparisons put a version above Opus 5.5 with an interval clear of 1. The raw and adjusted columns disagree for the older versions, and the reason is the calendar. Nearly all of Opus 4.8, all of Sonnet 4.6 and most of Opus 4.6 answered in Cowork, in the months when my friction was lower overall and where no interrupts are recorded, so their raw rates sit below the rate for Opus 5.5. The regression compares each of them with Opus 5.5 at the same point in the year and in the same application, and on that footing they sit above it. That comparison leans hard on a smooth three-parameter curve for the day, because the versions replaced one another and seldom ran side by side. Opus 4.6 is the extreme case, with 129 of its 157 messages in Cowork between March and June and the other 28 in a single Claude Code session in November.
+
+I ran three checks on the ordering.
+
+- **My message length held fixed.** With the log of my words added to the model (a refit that needed an independence working correlation), Sonnet 5.5 (1.38, 0.94 to 2.00) joins Fable 5 and Sonnet 5 among the versions I cannot tell apart from Opus 5.5, and the other six stay above it.
+- **My phrases alone, as a count.** I refit the model with the number of my listed phrases as a negative binomial outcome and the log of my words as the offset, so that five phrases in 100 words weigh more than five in 1,000. Two versions stay above Opus 5.5 with intervals clear of 1, Opus 4.6 (1.85, 1.18 to 2.90) and Fable 5.1 (1.29, 1.03 to 1.60). The pooled group sits on the edge (1.68, p = .050), and the rest do not differ from Opus 5.5.
+- **Without my largest session.** With concessions counted, dropping the session that holds the most messages leaves Opus 4.8 (1.81, p = .084), Opus 5 (1.49, p = .128) and Sonnet 5.5 (1.32, p = .160) no longer distinguishable from Opus 5.5, while Opus 4.6 and Fable 5.1 hold.
+
+I chose the version for the task often enough that version and kind of work are entangled, and every comparison here leans on the same curve for the day. Fable 5.1 ran above Opus 5.5 on every check and overlapped it in time. Opus 4.6 also ran above it on every check, and its estimate is the one that depends most on that curve. Opus 5.5, Sonnet 5 and Fable 5 cannot be told apart. I would not rank the rest.
+
+</Band>
+
+<Band theme="dark" spine="5. The step in June" section="5. The step in June">
+
+## 5. The step in June
+
+<Figure src="/assets/claude-session-friction/weekly.png" alt="A chart of the weekly friction rate from March to November 2026, drawn as dots sized by message count with 95 percent interval bars. The rate sits near 38 per 100 until mid-June and near 52 per 100 afterward. Dotted vertical lines mark the release dates of ten Claude versions, and a shaded band marks June 15 to June 22." caption="Figure 3. Friction per 100 of my messages each week, with concessions counted, among the 3,612 messages with a served model in weeks that hold ten or more. The shaded band runs from the best day cut (June 15) to the weekly break (June 22), and the dashed lines are the rates on each side. Release dates are the published ones, and weeks here are UTC weeks." />
+
+I looked for a shift in the weekly rate in two ways, both with concessions counted. Binary segmentation of the weekly rate, weighted by the number of messages in each week and keeping a split only when it reduces the weighted squared error by more than a BIC-style penalty, finds one break, at the week of June 22, with friction at 38.4 per 100 before and 52.0 after. The second method scores every possible calendar-day cut d by how much a logistic regression improves when the side of the cut is added to it, with my message length held fixed, on the 3,412 messages that have a reply before them.
+
+```
+LR(d) = 2 · [ loglik( F ~ 1[day ≥ d] + log(1 + words) ) − loglik( F ~ log(1 + words) ) ]
+```
+
+The best of many cuts will find something in any dataset, so I compared it with the best cut in each of 500 permutations that move whole sessions to another session's start day. The best day cut is June 15, with 1.67 times the odds of friction afterward, and it beats the permutations (p = .004).
+
+After June 22, 89% of my messages are from Claude Code, so the step could be nothing more than the change of application. I checked inside Cowork, by local date. Of the 1,258 Cowork messages before June 22, 882 fall in the two weeks of June 8 and June 15, so the "before" level is mostly June itself. Week by week, Cowork friction with concessions counted ran 33.5 per 100 in the week of June 8 (379 messages), 42.9 in the week of June 15 (503) and 54.0 in the week of June 22 (124 messages in 14 sessions), and that last week ended before my first Claude Code session on July 5. Set against the Cowork messages before June 22, with position and message length held fixed, those 124 messages have an odds ratio of 2.15 (1.53 to 3.03), and 2.06 (1.38 to 3.07) on my own friction (44.4 per 100 against 30.7). At the June 15 cut the Cowork-only step is smaller and includes 1 (1.32, 0.95 to 1.85). So the rise began inside Cowork before I had opened Claude Code, and it rests on one week of 14 sessions. June 22 is a cut I found in these same data, so that interval is too narrow to serve as a test, and I offer it as a description. I have not broken that week down by version.
+
+I have not explained the step. Fable 5 was released on June 9, six days before the best day cut. June was also my heaviest month, with 1,109 of the 3,881 messages, a little ahead of November's 1,017. A new model, a heavier workload and a change in the projects I was working on are all candidates, and I cannot separate them. The same scan across Claude Code client versions, which exist only from July, finds no cut that beats its permutations (p = .40).
+
+</Band>
+
+<Band theme="paper" spine="6. The type of work" section="6. The type of work and the language">
+
+## 6. The type of work and the language
+
+I expected the kind of work to be the strongest predictor of all, and I described each session in two ways.
+
+- **Type of work.** For each of the 243 sessions with three or more of my messages, two Claude models independently read my first five messages (each cut to 80 words), with a count of the files Claude wrote in each language, and gave the session one code from a fixed list of eleven types, among them web app development, copywriting, machine learning and UI/UX research. They agreed on 69% of sessions (Cohen's κ = .64), and I used the first coder's codes. I did not code any sessions myself.
+- **Language.** For every session I counted the files Claude wrote or edited, by file extension, and took the language or format with the most distinct files. Claude wrote files in 261 of the 309 sessions.
+
+<Figure src="/assets/claude-session-friction/work.png" alt="Two bar charts of my own friction per 100 messages. By type of work, messages and correspondence 46.2, UI/UX research and design 42.1, data analysis and statistics 41.7, scripts, tooling and automation 41.6, copywriting and editing 40.8, machine learning 40.2, web app and site development 37.6, research writing 35.9, could not tell 32.3, planning and administration 27.2 and other application development 25.3. By the language or format of the files Claude wrote, web markup and styles 50.0, Python 41.4, prose and documents 39.9, TypeScript 39.7, data and configuration 38.3, no files written 31.9, shell scripts 30.8 and JavaScript 28.5. A dashed line marks 39.2 for all messages." caption="Figure 4. My own friction by the type of work a session opened on and by the language or format of the files Claude wrote, with the number of sessions and messages in each group. One session whose only file is of an unlisted kind is left off the lower panel." />
+
+On my own friction, sessions that opened on messages and correspondence for other people ran highest (46.2 per 100), and sessions building an application other than a web app ran lowest (25.3), with planning and administration next (27.2). The types I had expected to stand apart did not. Copywriting (40.8), machine learning (40.2), scripts and tooling (41.6) and UI/UX work (42.1) all sit within three points of my average of 39.2. Several groups are small, with eight sessions each for machine learning and UI/UX, six for research writing and three for data analysis. By language, Python sessions ran 41.4, prose and documents 39.9, TypeScript 39.7 and JavaScript 28.5.
+
+Entered in a session-clustered regression with version family, application, compactions and position, the types of work give a Wald χ² of 21.6 on 10 df (p = .017) for my own friction. I do not trust that p-value, because a Wald test across groups as small as three sessions is too easily satisfied. When I shuffled the type labels across sessions 300 times and refit, 111 of the shuffles gave a statistic at least as large. With concessions counted, 41 of 300 did. The second coder's labels give the same answer (67 and 42 of 300), and so does language (133 and 142 of 300). The spread in Figure 4 is about what labels dealt at random would produce.
+
+An earlier grouping shows where the differences do sit. Before coding the types, I had clustered 242 of the same sessions by the wording of their opening messages (an embedding of my first five messages from the nomic-embed-text model on my own computer, reduced with UMAP and grouped into ten clusters with k-means, each read by its top terms under class-based TF-IDF; McInnes et al., 2018; Grootendorst, 2022). Those clusters followed particular projects more than types of work, with friction from about 31 to 55 per 100 across them when concessions are counted, and they separated friction well beyond chance. Under the same shuffle, none of 300 reached the real statistic with concessions counted, and 6 of 300 did on my own friction. The working folder of each Claude Code session, my nearest record of the project, passes the same test about as well (4 of 300 on my own friction and 12 of 300 with concessions counted, across seven folders). The clusters are built from the same opening messages the outcome is scored on, and seven folders are a coarse stand-in, so I take the two together as a sign that friction follows the particular project more closely than the type of work or the language, and as no more than a sign.
+
+One caution applies to any reading of these groups. Words such as "feel", "really" and "how" are on my list, and they are also ordinary content words when the work is prose with a voice, so some of the friction counted in writing sessions may be the vocabulary of the task.
+
+</Band>
+
+<Band theme="dark" spine="7. Claude's reply before" section="7. Claude's reply just before, and how much is predictable">
+
+## 7. Claude's reply just before, and how much is predictable
+
+For each of my messages I scored the reply it answered on fifteen features and entered them in one GEE with application and version family, with concessions counted in the outcome. Seven features describe the text (its length, hedges, certainty words, mentions of my rules, claims that the work was done, questions, and concessions). Eight come from the tool record inside the reply (the number of tool calls, a call that returned an error, a call the harness rejected as malformed, a call one of my own guardrail scripts blocked, a call repeated word for word, an edit to a file Claude had not opened in the session, a question put to me through a dialog, and earlier reasoning dropped from context). I left permission denials out, because they arrive with my interrupt and would be measuring the outcome itself.
+
+<Figure src="/assets/claude-session-friction/reply.png" alt="A chart of fifteen features of Claude's preceding reply as odds ratios for friction. Editing a file it had not read is 1.25 with an interval above 1, a harness-rejected tool call is 0.67 with an interval below 1, and the other thirteen intervals include 1." caption="Figure 5. Features of Claude's reply as odds ratios for friction in my next message, with concessions counted, all in one regression (3,412 messages with a reply before them, 49.0% of which are friction)." />
+
+Two intervals exclude 1. Friction followed more often when Claude had edited a file it had not read (1.25, 1.03 to 1.53, p = .026; 53.9% of those replies against 47.5% of the rest), and less often when the harness had rejected one of its calls (0.67, 0.52 to 0.86, p = .002). These are fifteen tests with no correction; the second would survive one and the first would not, and I have no explanation for either. A concession in the reply did not predict friction in my next message (1.10, p = .25).
+
+My interrupts are a narrower outcome that my wording cannot produce. There are 111 of them among these 3,412 messages, all in Claude Code, since Cowork records none. Seven of the fifteen features have intervals that exclude 1, again with no correction.
+
+| Before I interrupted, Claude's reply had | Odds ratio | 95% interval |
+| --- | --- | --- |
+| Asked me through a question dialog | 4.95 | 2.19 to 11.17 |
+| A tool call that returned an error | 2.40 | 1.36 to 4.21 |
+| Conceded | 2.04 | 1.41 to 2.97 |
+| Certainty words (per added word per 100) | 1.92 | 1.38 to 2.67 |
+| Edited a file it had not read | 0.56 | 0.33 to 0.96 |
+| Said it was done, fixed or ready | 0.55 | 0.36 to 0.84 |
+| Greater length (per unit of log words) | 0.32 | 0.24 to 0.45 |
+
+Three rows in that table are at least partly mechanical. An interrupt cuts a reply short, which accounts for some of the length row and may account for the missing claim of being done, and dismissing a question dialog may itself be recorded as an interrupt. The unread-edit row points the opposite way from the friction regression, which is a second reason to hold that 1.25 loosely. The reply I cut off is the reply being scored, so the conceded row means I was about twice as likely to interrupt a reply in which Claude was conceding, and I have no comparison that would tell me why.
+
+I also wanted to know how much of friction can be predicted at all. I trained gradient-boosted trees (Friedman, 2001) on the session measures (version, family, application, effort, experiment status, compactions, position, day, my message length) and every reply feature, with five folds grouped by session so that each fold is scored only on sessions held out of the fit. I compared the area under the ROC curve (AUC, where 0.5 is chance and 1 is perfect) with a logistic regression on the length of my message alone.
+
+<Figure src="/assets/claude-session-friction/importance.png" alt="A bar chart of permutation importance. Shuffling the length of my message drops held-out AUC by 0.137, and every other measure, including the size of Claude's reply, position in the session, edits to unread files and tool errors, drops it by less than 0.01. AUC with every measure is 0.649 and from message length alone 0.635." caption="Figure 6. How far held-out AUC falls when each measure is shuffled; the eight largest are shown. The size of a reply is its output tokens, and its words are the visible text." />
+
+The full set reaches 0.649 for friction against 0.635 for length alone, and 0.557 against 0.543 for the list-independent outcome. For friction, length leads because a longer message has more room for a listed phrase. I take two things from that. The version and the June step are differences in rate, whatever their cause, and they are small next to the message-to-message noise, so they do little to predict which message will be friction. Nothing else I measured adds much to what the length of my message already gives.
+
+</Band>
+
+<Band theme="paper" spine="8. After Claude concedes" section="8. After Claude concedes (exploratory)">
+
+## 8. After Claude concedes (exploratory)
+
+I planned none of the analyses in sections 8 and 9 before seeing the data. My hypothesis was that Claude's first concession in a session is a canary, a sign that the session has turned and will not get better. The expectation an apology sets up is the opposite, that the mistake has been recognized, the work improves and my friction settles. Wherever friction is the outcome in these two sections, it is my own friction.
+
+### The next few messages
+
+Claude concedes more often to messages that already carry friction, and friction tends to fall after any peak, so a drop after a concession would prove little by itself. The fair comparison is the same timeline around my friction messages that Claude did not concede to. I set time 0 at the event, followed my messages from five before to five after, and tested the difference in differences between positions −3 to −1 and +1 to +3.
+
+```
+logit Pr(F_own = 1) = β0 + β1 · after + β2 · conceded + β3 · (after × conceded) + β4 · log(1 + words)
+```
+
+A message can sit in more than one event's window, and the exchangeable working correlation failed to converge on the stacked data, so these fits use an independence working correlation with errors still clustered by session, beside a 2,000-resample session bootstrap of the raw difference.
+
+<Figure src="/assets/claude-session-friction/window.png" alt="A chart with two lines of my own friction per 100 messages, from five messages before to five after an event. Around messages Claude conceded to and around friction messages it did not concede to, both lines stay between 41 and 47 per 100 on both sides. The difference in differences is minus 0.7 points with a 95 percent interval from minus 5.0 to 2.9." caption="Figure 7. My own friction in the five messages on each side of a concession (613 events with a message in the tested positions), and on each side of a friction message Claude did not concede to (1,193 events)." />
+
+My friction ran 43.7 per 100 before a concession and 42.6 after. Around friction that Claude did not concede to, it ran 44.7 and 44.4. The difference in differences is −0.7 points (95% bootstrap interval −5.0 to 2.9; β3 as an odds ratio 0.97, 0.82 to 1.16, p = .77). Keeping only isolated events, those with no other concession within five messages on either side (109 and 352 events), gives the same answer with a wider interval (−1.4 points, −10.3 to 7.8). I could not measure a difference by kind of concession either. Against the message after friction that Claude let pass, the message after an apology or a "you're right" had an odds ratio of 1.14 for friction (0.89 to 1.46), and the message after a bare agreement or acknowledgment 1.09 (0.76 to 1.56). Over the next few messages I could not tell what followed a concession from what followed none, within intervals that leave room for a difference of a few points either way.
+
+### The rest of the session
+
+A window discards most of each session, so I fit a segmented GEE around the first concession in each session. It separates a slope before the first concession, a step at it and a change in slope after it, with position counted per 10 messages and my message length held fixed.
+
+```
+logit Pr(F_own,ij = 1) = β0 + β1 · position_ij / 10 + β2 · after_ij
+                         + β3 · after_ij · (position_ij − first_i) / 10 + β4 · log(1 + words_ij)
+```
+
+Fit on every message in the 170 sessions that have a concession and another message to compare, the step is 1.29 (1.03 to 1.62, p = .027). I do not trust that number as it stands, for a reason built into the comparison. Every message before the first concession is, by definition, one Claude did not concede to, and Claude concedes more to friction, so the "before" side is picked to be calmer. The like-for-like version drops the messages Claude conceded to in the anchor's own sense (any concession for the first row of the table, an apology or "you're right" for the second, an apology or admission for the third), all of which sit after the anchor. I ran it from three anchors, and for each one I also moved the anchor to the position where some other session's anchor fell, refit, and counted how often that random anchor gave a step as large as the real one.
+
+| Anchor | Sessions | My friction per 100, before and after | Slope before, per 10 messages | Step at the anchor | Change in slope afterward | Random anchors that matched |
+| --- | --- | --- | --- | --- | --- | --- |
+| First concession of any kind | 169 | 36.0 and 38.9 | 0.87 (0.76 to 1.00) | 1.16 (0.92 to 1.47) | 1.17 (1.02 to 1.34) | 10 of 400 |
+| First apology or "you're right" | 135 | 35.7 and 40.0 | 0.88 (0.78 to 0.99) | 1.27 (1.01 to 1.59) | 1.15 (1.03 to 1.29) | 2 of 300 |
+| First apology or admission of fault | 84 | 42.1 and 43.1 | 1.04 (0.97 to 1.12) | 1.20 (1.00 to 1.43) | 0.96 (0.90 to 1.03) | 49 of 300 |
+
+<Figure src="/assets/claude-session-friction/first_concession.png" alt="A chart of my own friction per 100 messages in bins counted from Claude's first concession, for every message and for messages Claude did not concede to. Six or more messages before the concession the rate is 32.6, and in the five before it 37.9. After it, every message runs 39.7, 41.0, 39.1 and 43.8 across four bins, and messages Claude did not concede to run 34.8, 40.1, 34.9 and 42.9." caption="Figure 8. My raw friction rate in the messages before and after Claude's first concession of any kind, with the conceded-to message left out." />
+
+The step is the part of this fit I rely on. It is 1.16 and not distinguishable from none for the first concession of any kind, 1.27 for the first apology or "you're right", and 1.20 for the first apology or admission of fault, where it sits on the edge. A step as large as the real one was uncommon when the anchor was placed at random for the first two rows and common for the third. A second run of random anchors for the first row gave 12 of 300, and two looser versions of the check, a random message and a random friction message of mine, gave 2 and 5 of 400. I hold the two slope terms loosely. First concessions come early (at my fourth message, at the median), so the slope before the anchor is estimated mostly from the few sessions whose first concession came late and from differences between sessions, and the change in slope afterward inherits that weakness.
+
+Figure 8 gives raw rates in bins, and its two left-hand points rise where the fitted slope falls. Both pool sessions. Messages six or more before a first concession come only from sessions whose first concession came late, so I read neither the bins nor the slope as the course of a typical session.
+
+Five limits apply to the step.
+
+- **Counting sessions equally, it is absent.** Among the sessions with three or more like-for-like messages on each side, friction rose after the first concession in 24 and fell in 31 (sign test p = .42), and from the first apology or "you're right" it rose in 23 and fell in 31 (p = .34). The regression counts messages, so long sessions weigh far more in it than they do in a count of sessions.
+- **Three anchors.** I tried three and give all three, with uncorrected p-values. Only the pooled anchor, an apology or a "you're right", has both a step whose interval clears 1 and few random anchors that match it.
+- **One long session.** The like-for-like step of 1.27 includes one session that contributes 281 messages to the fit, more than any other. Without it the estimate barely moves, to 1.22, and its interval then includes 1 (0.96 to 1.56). Split at the median session length, it is 0.99 (0.60 to 1.64) in the shorter sessions and 1.17 (0.89 to 1.54) in the longer ones.
+- **Against sessions where Claude never conceded** the difference is in the same direction and not distinguishable from none. In the 65 sessions where I had a friction message and Claude never conceded, my friction after that first friction message ran 30 per 100, against 41 per 100 after the first concession in sessions that had one (odds ratio 1.30, 0.84 to 2.02, p = .24, with the distance from the anchor and my message length held fixed).
+- **Most sessions settle by the end.** In 59 of the 94 sessions with five or more messages after the first concession, my friction over the last third of those messages was at or below its level before the concession.
+
+So the canary reading has thin support. At Claude's first apology or "you're right", the odds of friction in my messages stepped up by about a quarter in a fit that weights messages equally, where an apology would lead me to expect a drop. Its interval includes 1 once the largest session is set aside, it is absent in a count of sessions, I found it after looking, and a quarter of the measure rests on two words that tell me nothing about what Claude does next.
+
+</Band>
+
+<Band theme="dark" spine="9. Does Claude's work change" section="9. Whether Claude's work changes, and whether leaving helps">
+
+## 9. Whether Claude's work changes, and whether leaving helps
+
+### Claude's work after the first concession
+
+A concession that marked a real correction would be followed by better work. I compared the reply before each of my messages, before and after the first concession in the session, on five kinds of slip that a transcript records. The comparison covers the 565 messages before a first concession and the 2,315 after it that have a recorded reply in front of them. The five are counts of process, and I have no measure of whether the work was right.
+
+| In Claude's reply | Before | After | Plain odds ratio | With position held fixed |
+| --- | --- | --- | --- | --- |
+| A tool call returned an error | 40.2% | 30.7% | 0.66 (0.51 to 0.86) | 0.88 (0.67 to 1.14) |
+| One of my guardrail scripts blocked a call | 13.8% | 8.1% | 0.55 (0.37 to 0.83) | 0.80 (0.55 to 1.16) |
+| The harness rejected a call | 9.6% | 6.2% | 0.63 (0.42 to 0.94) | 0.97 (0.66 to 1.43) |
+| Repeated a call word for word | 3.9% | 3.1% | 0.78 (0.42 to 1.44) | 1.29 (0.60 to 2.77) |
+| Edited a file it had not read | 23.4% | 23.5% | 1.01 (0.74 to 1.38) | 1.54 (1.12 to 2.10) |
+
+The two columns of odds ratios give different answers, and I show both because I cannot fully choose between them. On the plain rates, three kinds of slip became less frequent after the first concession. With position in the session held fixed, none of those three differs from before by a margin I can measure, though their intervals leave room for a real improvement (the one for tool errors runs from 0.67 to 1.14), and edits to unread files became more frequent. The first concession comes early, so "before" is mostly the opening messages of a session, and a session's opening replies fail more often whatever happens next; across the 285 sessions that did not open from a handoff prompt (a prompt Claude writes to carry work into a new session), 41.5% of the replies behind my first ten messages had a tool error. I read the plain drop as sessions getting cleaner as they go, and I cannot rule out that some of it is Claude taking more care. The median reply went from 433 words to 414, and with position held fixed replies ran about 1.4 times as long (1.09 to 1.87).
+
+Later concessions change nothing further for my friction inside a session (0.99 per unit of the log of concessions so far, 0.85 to 1.16). Sessions with more concessions on average do have more friction (1.60 per unit of the log of that average, 1.37 to 1.87, p &lt; .001). That is what I would expect if a concession is mostly Claude's response to my friction, since more friction then draws more concessions, and it is no evidence that those sessions were harder from the start.
+
+### Stay, or start a new session
+
+My rule of thumb had been that once Claude starts apologizing, it is time for a new session. I could test that because of how I leave. I ask Claude for a handoff prompt that carries the work forward, open a new session and paste it in. I matched the text of every reply Claude wrote against the first two messages of every later session (at least 40 shared runs of eight words, covering at least half of the opening) and found 24 new sessions that opened from 23 such prompts. Each began within about an hour of the prompt, two minutes at the median, and 17 of the 24 came after Claude had already conceded.
+
+The link shows only that a session opened from a prompt Claude wrote, and the work on the two sides could still differ. Each of my requests for a prompt had already been read in context and coded against a short codebook, by a single coder. By those codes, 16 of the 24 followed a request to carry the same work forward, 7 followed a request for a prompt for another agent or a different task, and one had no coded request behind it.
+
+In the 12 handoffs with five or more of my messages on each side, 33 of my last 106 messages before leaving were friction (31.1%) and 35 of my first 103 afterward (34.0%). Friction rose in four of the twelve and fell in four. Friction tends to fall after a bad stretch whatever I do, so I also set the new sessions against stretches where I stayed (in every session, at every tenth message, the ten messages before against the ten after, in 68 sessions), holding fixed the friction rate beforehand, the position in the session, whether Claude had conceded yet and my message length.
+
+<Figure src="/assets/claude-session-friction/handoff.png" alt="A chart of four odds ratios for the new session after a handoff, against stretches where I stayed. A tool call in Claude's reply returning an error is 1.80, with an interval above 1. Claude conceding to my message is 0.90, my own friction 0.90 and Claude editing a file it had not read 0.82, and those three intervals include 1." caption="Figure 9. The new session after a handoff, against stretches where I stayed, as odds ratios with 95% intervals (all 12 handoffs with five messages on each side)." />
+
+| Comparison | Handoffs | My own friction | A tool call returned an error |
+| --- | --- | --- | --- |
+| All handoffs with five messages on each side | 12 | 0.90 (0.60 to 1.35) | 1.80 (1.21 to 2.70) |
+| Only those coded as carrying the same work forward | 8 | 1.02 (0.61 to 1.72) | 2.42 (1.36 to 4.30) |
+| Only those that followed a concession | 8 | 0.94 (0.59 to 1.50) | 1.73 (1.07 to 2.82) |
+| Three messages on each side | 22 | 1.07 (0.76 to 1.49) | 2.03 (1.43 to 2.87) |
+
+In no row was my friction lower after leaving by a margin I can measure (the estimates run from 0.90 to 1.07), and Claude conceded about as often (0.90, 0.47 to 1.72). Replies in the new session had more tool errors than the stretches where I stayed, and that excess is what any new session shows. The new sessions had a tool error in 41.8% of replies, against the 41.5% for other session openings (odds ratio 1.00, 0.53 to 1.87).
+
+A looser comparison agrees. I took each session with a concession and the next session I opened in the same project within 48 hours, whether or not a prompt was carried over (129 pairs). For the Cowork sessions, which all share one project label, that means the next Cowork session of any kind. My own friction ran 39.8% in up to ten messages after the first concession and 39.7% in the first ten of the next session (odds ratio 1.06, 0.84 to 1.33, p = .64).
+
+These comparisons have limits I cannot design away. I chose when to leave. Friction before a handoff ran 31 per 100 against my average of 39, so many handoffs came at calm moments and the rule was seldom tested at the moment it is about. Eight or twelve handoffs can also hide a real benefit, since the interval for my friction reaches down to 0.60, and the coding of which handoffs carried the same work had one coder. Within those limits, I found no sign that leaving helps, and I cannot say that it does not.
+
+### What I make of it
+
+I could not show that anything got better after Claude conceded. My friction in the next few messages sat where it sits after friction Claude let pass. At the first apology or "you're right" it stepped up in the message-weighted fit, and that step is fragile. Claude's tool work improved on the plain rates and by no more than position in the session accounts for. After a handoff to a fresh session my friction was no lower, on a dozen cases.
+
+The reading I find most likely is that a concession is, more often than not, Claude's response to my friction and little more. I could not find my friction easing after it, in the next few messages, over the rest of the session or after a handoff.
+
+</Band>
+
+<Band theme="paper" spine="10. How I sound" section="10. How I sound when I am frustrated">
+
+## 10. How I sound when I am frustrated
+
+By my own account, when I am frustrated I question Claude in a prosecutorial, second-person way and ask it to reflect on, assess or explain what it did. The counts bear out part of that account. Three questions in that style would be "Why did you think that this was the correct thing to do?", "Did you really just do this?" and "Our workspace rules require that you read them prior to starting, don't they?" A sentiment tool built on a dictionary of emotionally loaded words has little to hold on to in sentences like those.
+
+I checked that with VADER (Hutto & Gilbert, 2014), which scores text from such a dictionary. A more negative VADER score goes with my own friction (1.33 per point, 1.12 to 1.57, p &lt; .001), since part of my list is ordinary emotional vocabulary. It goes with neither a concession from Claude (0.97, p = .76) nor an interrupt from me (0.99, p = .97). Figure 10 gives it against the two combined, as 0.93 per point more negative (0.76 to 1.14).
+
+I named twelve markers of the style from my own description before testing any, and seven of them occurred in at least 15 messages, enough to fit. I tested each of those seven against the list-independent outcome (Claude conceding next, or my cutting its next reply off) in a logistic GEE with position and length held fixed, corrected them together with Benjamini-Hochberg (Benjamini & Hochberg, 1995), and refit each in a random half of the sessions as a check on stability.
+
+<Figure src="/assets/claude-session-friction/style.png" alt="A chart of odds ratios for signs in my own words, against Claude conceding next or my cutting its next reply off. A why-did-you kind of question is 10.17, one or more phrases from my list 1.69, a did-you-really kind of challenge 1.62, you or your in the message 1.53, a question to Claude about what it did 1.33, VADER sentiment per point more negative 0.93, an appeal to my rules 0.81 and a demand to reflect, assess or explain 0.76." caption="Figure 10. Signs in my own words as odds ratios for Claude conceding next or my cutting its next reply off. A seventh marker, a what-kind-of or who-writes-like-that question (20 messages, 0.47, 0.11 to 1.94), is left off the chart." />
+
+Two markers stand up to the half-sample check. A message with "you" or "your" in it has 1.53 times the odds (1.25 to 1.87; 1.75 in the half-sample). A "why" question aimed at Claude (why did you, why would you, why do you and the like) has about ten times the odds (10.2, 4.6 to 22.3; 8.0 in the half-sample), in 33 messages across 26 sessions. I would not take that tenfold at face value. A question in that form invites an answer containing "I should have", which is itself a concession marker, so some of it is the shape of my question producing the shape of the reply. A question put to Claude about what it did runs 1.33 (p = .063). Demands to reflect or assess, appeals to my rules and "did you really" challenges did not predict the outcome, and the tag questions I thought were characteristic of me occur in two messages.
+
+As a whole, my phrase list does go with the same outcome (1.69, 1.41 to 2.03), and it adds little beyond the length of my message; in-sample AUC is 0.582 for the list against 0.548 for length alone. The 14 listed phrases with enough use can be tested one at a time, as occurrences per 100 of my words with length held fixed, and five of them show the range.
+
+| Phrase | Odds ratio per added occurrence per 100 words | 95% interval | q |
+| --- | --- | --- | --- |
+| "feel" | 1.38 | 1.10 to 1.73 | .024 |
+| "really" | 1.14 | 1.05 to 1.25 | .016 |
+| "why" | 1.12 | 1.06 to 1.17 | &lt; .001 |
+| "how" | 1.02 | 0.96 to 1.09 | .67 |
+| "no" | 0.96 | 0.88 to 1.04 | .57 |
+
+The list was fixed before any test, so "how" and "no" stayed in the main outcome, with the refit in section 3 as the check on what they do to it. I would drop both from the next version.
+
+I also looked for friction words I had left off the list. I split the sessions at random into two halves, found candidate words and short phrases in the first half (in 10 or more messages across 5 or more sessions, and over-represented where the outcome or a negative sentiment score was present), and tested the top 60 in the second half. None of the 14 that could be tested replicated; two leaned higher without approaching significance, and the five that reached q below .10 ran the other way. The other 46 appeared in the second half only in messages where the outcome never occurred, most of them template text I paste at the start of sessions, so there was nothing to fit. The five that ran the other way were project words that had looked like friction only because of which sessions fell in the first half.
+
+</Band>
+
+<Band theme="dark" spine="11. My CLI sessions" section="11. The same questions in my CLI sessions">
+
+## 11. The same questions in my CLI sessions
+
+{/* CLI ANALYSIS. This section reports the second, 27-day analysis of my Claude Code sessions via the CLI. If a later report changes any figure, update the table and the paragraphs after it here. */}
+
+The 309 sessions come from one computer, almost all of them through the desktop app. I ran the same questions on a second, smaller set, my Claude Code sessions via the CLI on another computer, where transcripts are kept for about 30 days. That set runs from November 4 to 30 and holds 372 typed messages and 12 interrupts in 51 sessions, of which 324 messages in 42 sessions answer a reply. The definitions are the same. Because the sample is small, a version needed 30 messages to stand alone (100 in the desktop set) and a phrase needed 10 uses to be tested.
+
+| Question | Desktop app (309 sessions, nine months) | CLI (51 sessions, 27 days) |
+| --- | --- | --- |
+| Friction per 100 messages, concessions counted | 46.9 | 47.5 |
+| My own friction per 100 messages | 39.2 | 39.2 (the same to one decimal) |
+| Copied records | 41% of message records | none |
+| Calendar time, concessions counted | step in June, 38.4 to 52.0 | step on November 14, 40.7 to 67.9, within days of a Claude Code client update |
+| Compactions, concessions counted | 0.90 (0.73 to 1.11), no mediation overall | 1.37 (0.85 to 2.22), no mediation |
+| A latched experiment, concessions counted | 0.77 (0.52 to 1.16) | 2.29 (1.31 to 4.00), with all 48 latched messages answering Opus replies |
+| A model change earlier in the session, my own friction | 1.27 (0.96 to 1.67) | 0.44 (0.23 to 0.83) |
+| A listed phrase, against the list-independent outcome | 1.69 (1.41 to 2.03) | 1.49 (0.94 to 2.37) |
+| New friction words | none replicated | none stable across 20 splits |
+| Step at Claude's first concession, every message | 1.29 (1.03 to 1.62) | 1.48 (0.84 to 2.60) |
+| Unread-file edits after the first concession, position held fixed | 1.54 (1.12 to 2.10) | 0.52 (0.15 to 1.81) |
+
+The CLI rates are over the 324 messages that answer a reply, and the step at the first concession is the every-message version in both columns, since the like-for-like fit was not run on the CLI set. Neither set has compactions raising friction by a margin I can measure, though the CLI estimate leans up. The two agree that no new vocabulary survives a held-out test, and, on the every-message version that I have for both, that friction leans higher after the first concession, with a wide interval in the smaller sample. The CLI set has its own random-anchor check. In its 13 sessions with messages on both sides of the first concession, my friction rate rose by 15.6 points afterward, and 3.0% of 500 random markers placed in the same sessions matched that rise.
+
+The two sets disagree in three places that bear on the suspicion I started with. A model change earlier in the session goes with less friction in the CLI set (0.44 on my own friction), the reverse of the desktop set, which leaves my one standing suspect without support across the two. The CLI sessions have a sharp step in friction on November 14, in the same days as a Claude Code client update, and I cannot separate the two there; the final CLI analysis has no permutation test for that step. The desktop sessions cover the same weeks and have no break, and the scan across client versions found none either. A latched experiment goes with higher friction in the CLI set (2.29), where the desktop set leans the other way. In the CLI set every latched message answered an Opus reply, so experiment and version cannot be told apart there. At 324 messages I hold both loosely, and they are the reason I would not call the question closed.
+
+</Band>
+
+<Band theme="paper" spine="12. Sticky spots" section="12. Sticky spots, if you try this on your own sessions">
+
+## 12. Sticky spots, if you try this on your own sessions
+
+A few things are likely to bite if you run this on your own transcripts, and most have a workable answer.
+
+- **Copied records.** It helps to deduplicate on the record id across every file, oldest file first, before any rate is computed. Nothing in a duplicated file looks wrong until one session turns out to be several times its real length.
+- **A measure graded against itself.** A phrase list will look valid when it is checked against its own hits. An interrupt, or the agent conceding in its next reply, gives the list something independent to answer to. Hand-rating a sample of messages is the step I skipped and would add.
+- **Uninformative entries.** Two common words made up a quarter of my outcome and told me nothing. Testing each entry against an independent outcome before fixing the list would have caught them.
+- **Length inside the outcome.** Phrases need words, so it is worth holding message length fixed, or using phrases per word, wherever a phrase count is on either side of a regression.
+- **Version and calendar.** Versions replace one another, so a version effect and a time effect share most of their evidence. Two versions running on the same days would separate them, and a smooth curve for the day is a weaker substitute.
+- **A fair "before".** An anchor defined by something the agent does to some messages and not others, as a first concession is, selects the messages on one side of it. Restricting both sides to like messages, and moving the anchor at random, showed me how much of my first estimate was built in.
+- **Shuffled labels.** A joint test across groups of sessions passed easily and meant little. Shuffling the group labels across sessions showed me what chance alone produces.
+- **Plain and adjusted together.** Where a plain rate and an adjusted estimate disagree, as with Claude's slips after the first concession, showing both lets a reader see what the adjustment is doing.
+- **What each application records.** Cowork transcripts hold no interrupts and almost no output-token counts, so anything about interrupts or reply size leans on the Claude Code sessions even when both are in the fit.
+
+</Band>
+
+<Band theme="dark" spine="What I took from it" section="What I took from it">
+
+## What I took from it
+
+The half of my suspicion that I could test found no support in my desktop sessions. Where the transcripts record it, the model I asked for is the model that answered. Sessions tagged with a server experiment leaned toward less friction, sessions with more compactions leaned the same way, and the effort setting made no difference I could detect. One suspect leaned toward more friction, a change of model earlier in the session, with an interval that clears 1 in Claude Code and, on the trimmed phrase list, across all sessions. I cannot say whether the switch or the trouble came first, and in the CLI set it points the other way. Two things keep the question open. I had no test for unlabeled variants, and in the smaller CLI set a latched experiment and a client update each coincided with more friction.
+
+Friction differed by Claude version, with Fable 5.1 above Opus 5.5 on every check and the older versions too entangled with the calendar to rank. It stepped up in June, starting inside Cowork, for reasons I have not found. It did not differ by type of work or by language beyond what chance produces, and there are signs that it follows the particular project more closely. All of those are differences in rate. Message by message, almost nothing I measured helps to pick out which messages are friction, beyond how long each one is.
+
+Is the apology a canary? If it is one, it is Claude's first apology or "you're right", and the evidence is thin. My friction stepped up there in a fit that weights messages equally (1.27, 1.01 to 1.59), a step that seldom appears at a random message, whose interval includes 1 once the largest session is set aside, and that is absent in a count of sessions. I could not show that Claude's tool work improved beyond what position in the session accounts for. I found no benefit from leaving, on a dozen handoffs, which is too few to rule one out. I now read a concession as, most often, Claude's answer to my frustration. It tells me the session is running hot, and I have no evidence that it marks a recovery.
+
+If you keep your own transcripts, I hope some of this is useful to you and to the agent on the other side of the conversation.
+
+</Band>
+
+<ApaReferences>
+
+- Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B (Methodological), 57*(1), 289-300.
+- Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. *The Annals of Statistics, 29*(5), 1189-1232.
+- Grootendorst, M. (2022). *BERTopic: Neural topic modeling with a class-based TF-IDF procedure.* arXiv:2203.05794.
+- Hutto, C. J., & Gilbert, E. (2014). VADER: A parsimonious rule-based model for sentiment analysis of social media text. *Proceedings of the International AAAI Conference on Web and Social Media, 8*(1), 216-225.
+- Liang, K.-Y., & Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. *Biometrika, 73*(1), 13-22.
+- MacKinnon, D. P., Lockwood, C. M., Hoffman, J. M., West, S. G., & Sheets, V. (2002). A comparison of methods to test mediation and other intervening variable effects. *Psychological Methods, 7*(1), 83-104.
+- McInnes, L., Healy, J., & Melville, J. (2018). *UMAP: Uniform manifold approximation and projection for dimension reduction.* arXiv:1802.03426.
+
+</ApaReferences>

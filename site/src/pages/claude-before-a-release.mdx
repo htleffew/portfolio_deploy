@@ -1,0 +1,234 @@
+---
+layout: ../layouts/CinematicLayout.astro
+title: "Is Anthropic Nerfing Their Models Pre-Release? What My Own Transcripts of 57 Million Output Tokens Across Nine Months Show"
+short_title: "Is Anthropic Nerfing Their Models Pre-Release?"
+description: "Many people who use Claude heavily believe a model gets worse, and burns more tokens, in the weeks before its successor is released. I checked that against nine months of my own session transcripts, comparing each model with itself. In the two weeks before a successor shipped, output tokens, tool errors and speed were not measurably different from other times, and my own friction leaned higher by an amount that wrong release dates produce about a third of the time. One user's sessions can only catch a large change, and I work out how large."
+category: "AI Evaluation & Safety"
+subcategory: "Behavioral Evaluation"
+format: "CASE STUDY"
+author: "Dr. Heather Leffew"
+tags: ["Behavioral Evaluation", "Model Releases", "Generalized Estimating Equations", "Agentic Coding", "Measurement Validity", "Negative Results"]
+visual: ""
+scripts: []
+---
+import Band from '../components/Band.astro';
+import Figure from '../components/Figure.astro';
+import ApaReferences from '../components/ApaReferences.astro';
+
+<Band theme="paper" spine="The belief" section="The belief">
+
+## The belief
+
+A belief comes up often among people who use Claude heavily. In the weeks before Anthropic releases a new model, the current one is said to get worse and to burn far more tokens on the same work, as though capacity or care were being moved to its successor. Anthropic has written that "we never reduce model quality due to demand, time of day, or server load" (Anthropic, 2025). That sentence is about load and says nothing about releases, and it comes from a postmortem on three infrastructure bugs that did degrade responses for a time, so I doubt it settles the question for anyone who has had a bad week with a model. I wanted something I could count.
+
+I had nine months of my own Claude sessions saved as transcripts on my computer, from March 6 to November 30, 2026. In that time eight of the Claude models I was using were replaced by a successor in the same family, and I was still using six of them in their last two weeks. For those six I asked a narrow question. In the two weeks before its successor shipped, did the model's replies use more tokens, did its tool calls fail more often, was it slower, and did I get more frustrated with it, compared with the same model at other times?
+
+I did not find it. Output tokens per reply in Claude Code were 1.06 times their usual level for the same model (95% interval 0.73 to 1.53), a reply was no more likely to contain a failed tool call (odds ratio 0.74, 0.47 to 1.15), and output was no slower. My own friction leaned higher (odds ratio 1.29, 0.88 to 1.90), and when I ran the same comparison with the release dates deliberately wrong, an estimate that far from 1, in one direction or the other, came up about a third of the time.
+
+One person's sessions can show only so much. The comparison uses 232 of my messages in 34 sessions, across six releases. With wrong dates, the odds ratio for friction ranged from 0.65 to 1.50 and the token ratio from 0.62 to 2.39 in the middle 95% of refits, so a real rise would have had to pass 1.5 times for friction, or 2.4 times for tokens, merely to look unusual, and a true rise of exactly that size would have cleared the bar only about half the time. For tokens, my pooled estimate of 1.06 is nowhere near that size, though one model of the six, Fable 5, did have replies more than twice as large in its last two weeks. For friction, my estimate of 1.29 sits inside the wrong-date range, and its own interval reaches 1.90, so I cannot rule out a rise of 1.5 times. Anything smaller I could easily have missed on either measure.
+
+</Band>
+
+<Band theme="dark" spine="1. What the belief predicts" section="1. What the belief predicts">
+
+## 1. What the belief predicts
+
+A session with a coding agent goes in turns. I ask for something, Claude works for a while with its tools (reading files, editing them, running commands), and I respond to what it did. I use "reply" for everything Claude did between two of my messages, which can be dozens of steps. A transcript records each of those steps, so I can turn the belief into things to count, each one per reply.
+
+- **Output tokens.** Tokens are the units of text a model reads and writes, a little under a word each. I counted the tokens Claude wrote in the reply, and separately the thinking tokens, the part of that output Claude spends reasoning before it answers. The belief predicts more of both.
+- **Tool calls**, and the words in the visible text of the reply. The belief predicts more calls for the same work. It makes no clear prediction about the visible text.
+- **Three kinds of slip.** Whether the reply held a tool call that came back with an error; a call the harness (the app's own code that runs the tools) rejected as malformed; or an edit to a file Claude had not opened in that session. The belief predicts more of each.
+- **My own friction.** A message of mine counts as friction when I interrupted Claude in the middle of a reply, or when the message held one of 62 words and phrases I had listed, before running any analysis, as things I say to a coding agent mostly when something has gone wrong. About 39 of every 100 of my messages meet that definition. I describe the measure and its weak points in [Is the Apology a Canary?](/claude-session-friction/). The belief predicts more friction.
+- **Claude conceding.** Whether Claude's next reply apologized, admitted a mistake or agreed that I was right. A model doing worse work would have more to concede.
+- **Output speed**, in tokens per second, for each session. Most people who hold the belief describe a slower model, though a cheaper one could as easily be faster.
+
+</Band>
+
+<Band theme="paper" spine="2. The sessions" section="2. The sessions and the release dates">
+
+## 2. The sessions and the release dates
+
+The transcripts come from two applications, Cowork (the desktop app's agent for general work) and Claude Code (its coding agent). Together they hold 3,881 of my messages in 309 sessions and 57 million tokens of Claude's output, after the copies that the desktop app writes when a session is resumed are removed. I tie each message of mine to the reply before it, the one I was responding to. The model, the tokens and the slips are that reply's, and the friction is in my message. Where no reply sits directly before a message, I give it the session's most recent model, and it drops out of the outcomes that are measured on a reply.
+
+I kept the messages answered by a model whose successor in the same family (Opus, Sonnet or Fable) was released inside those nine months, which comes to 2,305 messages in 188 sessions on eight models. Messages answered by the newest model in each family are left out, since they have no successor date to count back from, along with 262 messages that have no model on record and 5 on Haiku. The release dates are the published ones.
+
+| Model | Successor, and its release date | My messages on the model | In the 14 days before the successor | Sessions in those days |
+| --- | --- | --- | --- | --- |
+| Opus 4.6 | Opus 4.7, April 16 | 157 | 0 | 0 |
+| Opus 4.7 | Opus 4.8, May 28 | 48 | 0 | 0 |
+| Sonnet 4.6 | Sonnet 5, June 30 | 175 | 5 | 2 |
+| Opus 4.8 | Opus 5, July 24 | 1,081 | 44 | 6 |
+| Fable 5 | Fable 5.1, September 1 | 205 | 34 | 9 |
+| Opus 5 | Opus 5.5, September 22 | 222 | 11 | 3 |
+| Sonnet 5 | Sonnet 5.5, September 28 | 114 | 39 | 3 |
+| Fable 5.1 | Fable 5.2, November 9 | 303 | 99 | 11 |
+
+<Figure src="/assets/claude-before-a-release/succ_usage.png" alt="A timeline from March to December 2026 with one row for each of eight Claude models. Dots mark the weeks I used each model, sized by the number of my messages. A shaded band on each row covers the 14 days before the next release in the same family, and a vertical line marks that release. Few dots fall inside the bands." caption="Figure 1. The weeks I used each model, and the 14 days before its successor shipped. Each dot is a week of messages. White-ringed dots are messages inside the 14-day band, and dots to the right of a release line are the older model still in use after its successor was out." />
+
+Two of the eight models have no messages in their last two weeks, because I had moved off Opus 4.6 and Opus 4.7 before then and came back to Opus 4.6 only after its successor was out. Sonnet 4.6 has five. One model, Fable 5.1, has 99 of the 232. The comparison is therefore about six releases, and mostly about four.
+
+</Band>
+
+<Band theme="dark" spine="3. Each model against itself" section="3. Each model against itself">
+
+## 3. Each model against itself
+
+Taken as plain rates, my sessions look like the belief.
+
+| Days before the successor | My messages | My friction per 100 | Median output tokens per reply, Claude Code |
+| --- | --- | --- | --- |
+| 1 to 7 | 59 | 45.8 | 10,676 |
+| 8 to 14 | 173 | 47.4 | 15,325 |
+| 15 to 28 | 502 | 41.8 | 14,870 |
+| 29 to 56 | 1,192 | 31.5 | 13,955 |
+| 57 or more | 224 | 44.6 | 8,804 |
+
+Friction is 46 to 47 per 100 in the last two weeks against 31.5 a month or two out. Most of that gap comes from what fills each row. Of the 1,192 messages in the 29 to 56 day row, 1,054 are from Cowork and 894 of those are Opus 4.8 in June. Of the 232 messages in the top two rows, 193 are from Claude Code in the summer and autumn (192 of them with the preceding reply on record), where my friction ran higher at every distance from a release. To compare fairly I set each model against itself, in the same application.
+
+I fit one regression for each outcome. For message j in session i,
+
+```
+logit Pr(Y_ij = 1) = β0 + β1 · window_ij + β2 · after_ij + Σ_m γ_m · Model_ij(m)
+                     + β3 · Cowork_i + f(position_ij) + β4 · log(1 + words_ij)
+```
+
+- **window** is 1 in the 14 days before the successor's release. I used 14 days in my first pass and kept it.
+- **after** is 1 for the 155 messages where I was still on the old model once its successor was out, so those messages are not part of the baseline.
+- The **γ terms** give every model its own baseline, so that β1 compares a model only with itself.
+- **f** is a B-spline with 3 degrees of freedom for how far into the session the message came, and **words** is the length of my message.
+
+Messages in one session resemble each other, so I used a generalized estimating equation (GEE) with sessions as clusters, an independence working correlation and robust standard errors (Liang & Zeger, 1986). For the counts (tokens, tool calls, words) the same right-hand side predicts the log of one plus the count, and the result is a ratio of geometric means. For the yes-or-no outcomes the result is an odds ratio, where 1 means no difference and 2 means twice the odds. I test in section 7 whether those standard errors are wide enough, and they are not.
+
+For the token outcomes I used Claude Code alone, 878 replies with 192 of them in a window. I made that choice after seeing a result. Cowork transcripts record almost no output tokens (the median Cowork reply shows under 300, against thousands in Claude Code), and my first pass, with both applications in one fit, had put replies at 1.47 times as long before a successor (0.90 to 2.39). That pass differed in other ways too (it covered every model in the release table and had no term for use after the successor). In the present model, restricted to the application that records tokens, the estimate is 1.06. Neither figure is distinguishable from 1, and I give both so that the choice is visible.
+
+</Band>
+
+<Band theme="paper" spine="4. The two weeks before" section="4. The two weeks before">
+
+## 4. The two weeks before
+
+<Figure src="/assets/claude-before-a-release/succ_window.png" alt="A chart of nine ratios for the 14 days before a model's successor shipped, against the same model at other times. My own friction 1.29, tool calls per reply 1.16, edits to a file Claude had not read 1.13, output tokens per reply in Claude Code 1.06, thinking tokens per reply 0.99, a tool call returning an error 0.74, the harness rejecting a malformed call 0.71, Claude conceding to my message 0.69 and words in Claude's reply 0.56. Only the last interval excludes 1." caption="Figure 2. The 14 days before a successor shipped, each model against itself at other times. Odds ratios for the yes-or-no rows and ratios of geometric means for the counts, with 95% intervals." />
+
+Eight of the nine intervals in Figure 2 include 1.
+
+- **Tokens.** Output tokens per reply in Claude Code were 1.06 times their usual level for the same model (0.73 to 1.53, p = .75). Thinking tokens, among the 681 replies that had any, were 0.99 times (0.55 to 1.80). Tool calls per reply were 1.16 times (0.88 to 1.54).
+- **Slips.** The odds that a reply held a failed tool call were 0.74 times the usual (0.47 to 1.15), and for a rejected call 0.71 (0.38 to 1.33). Edits to unread files were 1.13 (0.69 to 1.84).
+- **My friction.** The odds of friction were 1.29 times as high (0.88 to 1.90, p = .20), and Claude leaned toward conceding to me less often (0.69, 0.45 to 1.04), where worse work would bring more concessions.
+
+The one interval that excludes 1 belongs to the visible text of Claude's reply, which was shorter in those weeks (0.56 times the words, 0.36 to 0.89, p = .014) while output tokens held steady. Output tokens also cover tool calls and thinking, so the visible text can shrink without the total moving. A reader who holds the belief could count terser replies as worse. I count it as one of nine tests with no correction and draw nothing from it.
+
+From the standard error of each estimate, the smallest ratio each test would detect four times in five at the .05 level is 1.69 for output tokens, 1.74 for my friction, 1.50 for tool calls and 1.90 for tool errors. Those figures hold only if the standard errors are right, and the wrong-date check in section 7 gives a different yardstick, much wider for tokens.
+
+</Band>
+
+<Band theme="dark" spine="5. Other windows" section="5. Other windows, and a trend">
+
+## 5. Other windows, and a trend
+
+A different window could give a different answer, so after the 14-day results I ran the same fits with a 7-day window and a 28-day window.
+
+<Figure src="/assets/claude-before-a-release/succ_windows.png" alt="A chart of three outcomes at three window lengths. My own friction is 0.90 for the last 7 days, 1.29 for the last 14 and 1.19 for the last 28. A tool call returning an error is 0.46, 0.74 and 0.94. Output tokens per reply in Claude Code are 0.68, 1.06 and 1.12. Every interval includes 1 except tool errors in the last 7 days, which is below 1." caption="Figure 3. The same comparison with the window set to 7, 14 and 28 days before the successor." />
+
+| Window | My messages, sessions | My friction | A failed tool call | Output tokens, Claude Code |
+| --- | --- | --- | --- | --- |
+| Last 7 days | 59, 11 | 0.90 (0.54 to 1.52) | 0.46 (0.26 to 0.80) | 0.68 (0.38 to 1.21) |
+| Last 14 days | 232, 34 | 1.29 (0.88 to 1.90) | 0.74 (0.47 to 1.15) | 1.06 (0.73 to 1.53) |
+| Last 28 days | 734, 72 | 1.19 (0.89 to 1.59) | 0.94 (0.69 to 1.28) | 1.12 (0.83 to 1.52) |
+
+The counts in the table are my messages. The error fits use the 59, 224 and 686 of them whose preceding reply is on record with its tool calls, and the token fits the 59, 192 and 507 from Claude Code. In no window did replies grow by a margin I can separate from 1. Tool errors are lowest in the window closest to the release, and tool calls per reply reach 1.26 times in the 28-day window (1.00 to 1.59, p = .047).
+
+Two results point toward the belief, that 28-day tool-call figure and a trend in my friction. Inside a model's last eight weeks (1,926 messages), I fit a straight-line trend for each week closer to the successor's release. The odds of friction went up 1.10 times with each week (1.01 to 1.20, p = .022), which compounds to about double across the eight weeks. The other four trends have intervals that include 1. They are tool errors (0.96, 0.88 to 1.04), edits to unread files (1.09, 0.95 to 1.24, close to the friction trend in size), output tokens (1.04, 0.95 to 1.13) and tool calls (1.04, 0.98 to 1.10). I give the friction trend little weight, for three reasons.
+
+- It is one of five trend tests, uncorrected, and its standard error is of the kind section 7 finds too small.
+- It does not agree with the windows, where friction in the last 7 days is 0.90.
+- The weeks closest to a release are the weeks when I had been using that model longest, and this design cannot separate a change in the model from a change in what I was asking of it by then.
+
+</Band>
+
+<Band theme="paper" spine="6. Model by model" section="6. Model by model">
+
+## 6. Model by model
+
+A pooled estimate can hide one model that did get worse, so I looked at each one with enough messages, with nothing held fixed.
+
+<Figure src="/assets/claude-before-a-release/succ_models.png" alt="A chart of my own friction per 100 messages for five models, in the 14 days before the successor against earlier days on the same model. Sonnet 5 in Claude Code is 51 against 31, Fable 5.1 in Claude Code 55 against 46, Fable 5 in Claude Code 41 against 38, Opus 4.8 in Cowork 32 against 33 and Opus 5 in Claude Code 36 against 51." caption="Figure 4. My friction on each model in the 14 days before its successor, against earlier days on the same model in the same application. Models with fewer than 10 messages on either side are left out." />
+
+| Model, in Claude Code | Messages in the window | My friction per 100, window and earlier | Median output tokens per reply, window and earlier | Replies with a failed tool call, window and earlier |
+| --- | --- | --- | --- | --- |
+| Fable 5.1 | 99 | 55 and 46 | 15,017 and 9,978 | 39% and 38% |
+| Sonnet 5 | 39 | 51 and 31 | 11,784 and 11,993 | 34% and 38% |
+| Fable 5 | 34 | 41 and 38 | 21,992 and 9,092 | 62% and 40% |
+| Opus 5 | 11 | 36 and 51 | 6,600 and 19,513 | 45% and 59% |
+
+The four models go different ways. Fable 5 is the one whose last two weeks look like the belief, with replies more than twice as large and more failed tool calls, on 34 messages in 9 sessions. Fable 5.1 had larger replies (about one and a half times), more friction from me and no more errors. Sonnet 5 had the largest rise in my friction with tokens and errors unchanged, on 39 messages in 3 sessions. Opus 5 went the other way on all three, on 11 messages. Opus 4.8 in Cowork, the fourth row of Figure 4, was level on friction (32 against 33), and Cowork records too few tokens to compare.
+
+The raw medians in that table are further from 1 than the pooled estimate of 1.06, and two things close the distance. The models pull in opposite directions; in Claude Code, Opus 4.8 also went down, from a median of 31,811 tokens to 7,400, on 10 window messages and only 7 earlier ones, which is too few for the table. With only each model's baseline held fixed, the pooled ratio is 1.32 (0.90 to 1.93). Holding position in the session and the length of my message fixed as well brings it to 1.06, so part of the raw difference is that the window replies came at other points in their sessions and answered messages of other lengths. I also refit the pooled regression eight times, leaving one model out each time. The friction estimate stayed between 1.11 and 1.47 and the token estimate between 0.92 and 1.19, with every interval including 1. Without Sonnet 5 the friction estimate falls to 1.11 (0.76 to 1.62), so much of the pooled lean in my friction comes from those three sessions.
+
+</Band>
+
+<Band theme="dark" spine="7. Wrong dates on purpose" section="7. Whole sessions, speed, and wrong dates on purpose">
+
+## 7. Whole sessions, speed, and wrong dates on purpose
+
+I ran two more checks, one on whole sessions and one on the dates.
+
+For the first I took the session as the unit. Among the 121 sessions with five or more of my messages on these models, 15 began inside a 14-day window. With each model compared with itself, their friction rate was 0.6 points higher (95% interval −10.2 to 11.5). Output speed is recorded for 47 of those sessions, 14 of them in a window, and it was 4.3 tokens per second faster in the window once each model is compared with itself (−3.5 to 12.1); the sessions outside a window averaged 56 tokens per second. The median output of a single step within a reply was 30 tokens higher (−100 to 160, on a base near 520), and malformed tool calls were slightly less frequent (−0.29 per 100 calls, −0.56 to −0.02).
+
+For the second I moved every successor date by one shared offset, drawn at random between 21 and 60 days and applied earlier or later, and ran the 14-day fits for friction and for output tokens again with the wrong dates. I drew 500 offsets and kept the 327 that left at least 30 messages in the shifted window (200 at the median). The refits overlap heavily, since a window moved by a day keeps most of its messages, and they draw on the same six releases, so the table describes a spread and its rows are not independent trials.
+
+| With wrong dates, in 327 refits | My friction | Output tokens, Claude Code |
+| --- | --- | --- |
+| An estimate as far from 1 as the real one, in either direction | 113 (35%) | 271 (83%) |
+| A result below p = .05 | 69 (21%) | 78 (24%) |
+| Middle 95% of the wrong-date ratios | 0.65 to 1.50 | 0.62 to 2.39 |
+
+The real estimates (1.29 for friction, 1.06 for tokens) sit well inside the wrong-date spread, whose medians are 0.95 and 0.89. The second row is the one that changes how I read sections 4 and 5. Dates that mean nothing came out below .05 about a fifth of the time, where a sound test would do so one time in twenty. The window is assigned by release, only six releases have any messages in it, and clustering by session does not allow for that, so the intervals in those sections are too narrow. The belief gains nothing from that, since the friction and token intervals included 1 even when too narrow. What changes is the size of effect I could have caught. Going by the third row, a rise in tokens per reply would have had to pass about 2.4 times to look unusual against wrong dates, and a rise in the odds of friction about 1.5 times, and a true rise of exactly that size would have cleared the bar only about half the time.
+
+</Band>
+
+<Band theme="paper" spine="8. What I cannot see" section="8. What I cannot see">
+
+## 8. What I cannot see
+
+- **One user.** These are my sessions, my work and my habits. I have no evidence about what other people experienced.
+- **Limits and outages.** A transcript records what was served. A usage limit I hit sooner, a slow queue or a request routed somewhere else leaves no trace in it, and some of what people report before a release may be about those.
+- **The same work.** The belief is about more tokens for the same work, and I have no measure of the work. Position in the session and the length of my message stand in for it, weakly.
+- **My own choices.** I chose which model to use each day. If I kept an older model for easier jobs as its successor approached, or for harder ones, that choice is part of every estimate here.
+- **Coupled outcomes.** An interrupt counts as friction and also cuts a reply short, so friction and reply size are not independent.
+- **The age of the model.** The last two weeks before a successor always come late in my use of a model, so anything that drifts with how long I have used one is mixed into every estimate here, the nulls included.
+- **The number of tests.** I ran 36 tests across the three windows, the trend and the session checks, without correction. Seven came in below .05. Two point toward the belief (the friction trend and the tool calls in the 28-day window), three point away from it (fewer tool errors in the 7-day window, fewer malformed calls in the 7-day window at 0.21, 0.05 to 0.91, and fewer malformed calls per session), and two are the shorter visible replies in the 14-day and 28-day windows, about which the belief predicts nothing. Given the wrong-date check, I read little into any of the seven.
+
+</Band>
+
+<Band theme="dark" spine="9. Checking your own" section="9. If you want to check your own sessions">
+
+## 9. If you want to check your own sessions
+
+The comparison is not hard to run if your transcripts are still on disk, and a few things are likely to trip you.
+
+- **Transcripts may expire.** Claude Code writes each session as a JSONL file under the projects folder of its settings directory, and each assistant record carries the model name and a usage block with the output tokens. Sessions started from a terminal are deleted after 30 days by default (the cleanupPeriodDays setting), so it helps to check how far back yours go.
+- **Copies.** In my desktop-app files, a resumed session wrote its earlier records again under the same id, and 41% of the message records were copies. Counting each record id once fixes it.
+- **A model against itself.** This month against last month compares two different mixes of work, application and model. A term for each model, or a separate before-and-after for each one, keeps the comparison inside a model.
+- **Tokens only where they are recorded.** If one of your tools logs tokens and another mostly does not, it helps to fit them apart, and to decide that before looking, which I did not.
+- **Wrong dates as the yardstick.** Shifting the release dates and rerunning told me more about the noise in my data than the standard errors did. It reuses the same few releases, so it is no independent test, and I still found it the better guide.
+
+</Band>
+
+<Band theme="paper" spine="What I took from it" section="What I took from it">
+
+## What I took from it
+
+In nine months of my own sessions, the two weeks before a successor shipped gave me nothing on tokens or on friction that I can tell apart from wrong dates. Replies in those weeks used 1.06 times the tokens of the same model at other times, and my friction leaned higher by an amount that wrong dates match in one direction or the other about a third of the time. Failed tool calls and speed, which I did not put through the wrong-date check, were no worse on the ordinary intervals. The one trend toward a release, in my friction over a model's last eight weeks, gets little weight from me for the reasons in section 5. One of the six models, Fable 5, did have larger replies and more failed tool calls in its last two weeks, on 34 messages.
+
+Six releases and 232 messages are a small base, and the token comparison has less, 192 replies in 28 sessions. A rise would have had to be large to show at all, past 2.4 times for tokens and 1.5 times for the odds of my friction, and I have no evidence about usage limits, outages or anyone else's sessions. If the decline people describe is real and large across the board, my pooled numbers do not show it. If it is smaller, confined to one model, or mostly a matter of my own friction, I would not have seen it.
+
+If you keep your transcripts, I hope the comparison is useful to you, and I would like to know what yours show.
+
+</Band>
+
+<ApaReferences>
+
+- Anthropic. (2025, September 17). *A postmortem of three recent issues.* https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
+- Liang, K.-Y., & Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. *Biometrika, 73*(1), 13-22.
+
+</ApaReferences>
