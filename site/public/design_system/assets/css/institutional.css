@@ -106,7 +106,7 @@ section.band:has(> .col-wide.markdown-body){ padding-top:0.75rem; padding-bottom
 #spine .label { font-family:var(--mono); font-size:0.59375rem; letter-spacing:0.18em; text-transform:uppercase; opacity:0.55; transition:opacity .35s; white-space:nowrap; }
 #spine .row:hover .label, #spine .row.is-active .label { opacity:1; }
 #spine .num { font-family:var(--mono); font-size:0.5625rem; opacity:0.4; width:14px; }
-@media (max-width:1180px) { #spine { display:none; } }
+@media (max-width:1239px) { #spine { display:none; } }
 
 #status {
   position:fixed; right:24px; bottom:24px; z-index:130;
@@ -405,15 +405,17 @@ p, li, .abstract, .r-intro, .p-desc, .db-desc {
   hyphens: none;
 }
 
-@media (min-width: 1180px) and (max-width: 1359px) {
+@media (min-width: 1240px) and (max-width: 1759px) {
   #spine {
     width: 44px; overflow: hidden; white-space: nowrap;
     transition: width 0.4s cubic-bezier(0.16,1,0.3,1), background 0.6s cubic-bezier(0.4,0,0.2,1);
   }
   #spine:hover { width: 250px; }
 }
-@media (min-width: 1360px) {
+@media (min-width: 1760px) {
   #spine { width: auto; overflow: visible; }
+  /* Keep the expanded spine clear of the text column: at 1760px the text starts about 328px in. */
+  #spine .label { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* (Portrait Mode Space Fix removed — consolidated into canonical .front) */
