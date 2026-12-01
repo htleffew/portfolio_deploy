@@ -1,0 +1,164 @@
+---
+layout: ../layouts/CinematicLayout.astro
+title: "Is Anthropic Experimenting on You? How to Find Out and What It Could Mean for Your Sessions"
+short_title: "Is Anthropic Experimenting on You?"
+description: "Claude Code writes the server experiment a session runs under into its transcript, and keeps the current assignment for each model on your computer. I show where to look, then compare the 17 of my Claude Code sessions that ran under an experiment with the 112 that ran under none. My friction leaned lower in the experiment sessions, by an amount that shuffled labels match about one time in twenty, and harness rejections were less frequent. On a second computer, experiment sessions had more friction. The experiment ids say nothing about what was being tested."
+category: "AI Evaluation & Safety"
+subcategory: "Behavioral Evaluation"
+format: "CASE STUDY"
+author: "Dr. Heather Leffew"
+tags: ["Behavioral Evaluation", "A/B Testing", "Agentic Coding", "Generalized Estimating Equations", "Measurement Validity"]
+visual: ""
+scripts: []
+---
+import Band from '../components/Band.astro';
+import Figure from '../components/Figure.astro';
+import ApaReferences from '../components/ApaReferences.astro';
+
+<Band theme="paper" spine="The question" section="The question">
+
+## The question
+
+Companies that serve a model to millions of people test changes on some of them before rolling the changes out, and a user in the test group is seldom told. If you work with Claude Code every day and one week feels off, the thought that you have been put in an experiment is a natural one. I had that thought often enough this autumn that I went looking for a way to check it.
+
+There is one. Claude Code records the server-side experiment each session runs under, in the session's own transcript, and keeps the current assignment for each model in a settings file on your computer. Neither is documented as far as I know, and both are opaque ids with no description of what is being tested. You can tell when a session was in an experiment and nothing about what the experiment was. That is enough to set the experiment sessions beside the rest and see whether anything measurable differed, and I did that with my own.
+
+In my Claude Code sessions from late August to November 30, 2026, 17 of 129 sessions ran under one of eight experiment ids, and 112 ran under none. My friction leaned lower in the experiment sessions (an odds ratio of 0.71, with a 95% interval from 0.49 to 1.01), the harness rejected Claude's tool calls less often, and the other measures of Claude's work did not differ by a margin I can measure, with intervals that leave room for moderate changes either way. Seventeen sessions are a small sample. When I shuffled the experiment labels across sessions of the same model, a lean as large as the real one came up in 16 of 300 shuffles. On a second computer, where I use Claude Code from a terminal, experiment sessions had more friction.
+
+I define the friction measure, and study everything else that went with it, in [Is the Apology a Canary?](/claude-session-friction/), and the weeks before a new model in [Is Anthropic Nerfing Their Models Pre-Release?](/claude-before-a-release/).
+
+</Band>
+
+<Band theme="dark" spine="1. Where to look" section="1. Where to look">
+
+## 1. Where to look
+
+Three places on your own computer say something about experiments, and they record different things.
+
+- **The transcript of each session.** Claude Code keeps every session as a JSONL file in the projects folder of its settings directory (`~/.claude/projects/` by default). Throughout a session the client writes records whose `type` is `atis-latch` and whose `atis` field holds the experiment id the session runs under, or an empty string when there is none. The records carry no timestamp of their own, so the date comes from other records in the same file. I call a session with an id latched. The record appeared in my transcripts from late August; sessions before then have no such record, and I leave them out.
+- **The cached assignment for each model.** Claude Code's settings file in your home folder (`~/.claude.json`, used by the desktop app and the terminal client alike) holds a `clientDataCacheSlots` entry for each model, and inside it an `atis` value. That value is the experiment the next session on that model will latch. It is the one place to see an assignment before a session starts, and it can differ by model. As I write this, my cache shows no experiment on Opus 5.5 and an experiment on Sonnet 5.5.
+- **Client feature flags.** The same settings file holds `cachedExperimentData`, a short list of named client experiments with a variation number each (13 on my machine today), and `cachedGrowthBookFeatures`, a long list of feature flags (about 1,500). These govern the app itself (interface choices, defaults, which tools are offered) and are a separate layer from the `atis` experiment on the model. Over one day of snapshots, about 70 of those flag values changed and I was enrolled in two new client experiments.
+
+A few lines of Python read the first two. The script below counts, for each experiment id your transcripts latched, the sessions it appears in and the dates of the first and last, and then prints the newest cached assignment for each model on the account you are signed in to. It reads local files only, and it prints ids, model names and dates and leaves out your account details. It counts every session, including short ones I leave out of the study, so on my machine its counts run a little higher than the table below.
+
+```
+import glob, json, os, collections
+home = os.path.expanduser("~")
+days = collections.defaultdict(set)
+for path in glob.glob(os.path.join(home, ".claude", "projects", "*", "*.jsonl")):
+    atis, day = set(), None
+    for line in open(path, encoding="utf-8", errors="replace"):
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if d.get("type") == "atis-latch":
+            atis.add(d.get("atis") or "none")
+        elif day is None and d.get("timestamp"):
+            day = d["timestamp"][:10]
+    for a in atis:
+        days[a].add((os.path.basename(path), day or "?"))
+for a, rows in sorted(days.items(), key=lambda kv: min(r[1] for r in kv[1])):
+    dates = sorted(r[1] for r in rows)
+    print(f"{a[:16]:16}  {len(rows):4} sessions  {dates[0]} to {dates[-1]}")
+cfg = json.load(open(os.path.join(home, ".claude.json"), encoding="utf-8"))
+org = (cfg.get("oauthAccount") or {}).get("organizationUuid")
+newest = {}
+for slot in (cfg.get("clientDataCacheSlots") or {}).values():
+    if isinstance(slot, dict) and slot.get("org") == org and slot.get("model"):
+        if slot.get("at", 0) >= newest.get(slot["model"], {}).get("at", -1):
+            newest[slot["model"]] = slot
+for model, slot in sorted(newest.items()):
+    print("next session on", model, "->", (slot.get("data") or {}).get("atis") or "no experiment")
+```
+
+The field names are not a published interface and could change with any client release. If the script finds nothing, the client you are on may record the latch somewhere else.
+
+I also added the cached assignment to the line Claude Code prints when a session starts, so that I see it each time, and a small monitor writes each session's assignment to a log. The log is two days old, too young to show how often an assignment changes. The transcripts show it better, and in mine each id appeared on a handful of days.
+
+</Band>
+
+<Band theme="paper" spine="2. My experiment sessions" section="2. My experiment sessions">
+
+## 2. My experiment sessions
+
+The frame is my Claude Code messages with a served model and a recorded experiment status, 2,031 messages in 129 sessions from August 24 to November 30, 2026. Of those, 214 messages in 17 sessions carry an experiment id. No session switched between an id and none partway through.
+
+<Figure src="/assets/claude-server-experiments/exp_timeline.png" alt="A timeline from September to December 2026 with one row for each of eight experiment ids and one for sessions with no experiment. Each id appears on one to five days, most within a week, between mid-September and mid-November, on Opus, Fable and Sonnet models. Grey dots for sessions with no experiment run across the whole period." caption="Figure 1. The days my Claude Code sessions ran under each experiment id, coloured by model family. Ids are cut to their first four characters." />
+
+Each id appeared on one to five days, most within a week, and then was gone. They followed one another from mid-September to mid-November, and only two overlapped, 536d and d5ce in the first week of October. An id was not tied to one model. Four of the eight ran on more than one model in my sessions, and in three of the four the models were from different families.
+
+| Id | Sessions | My messages | Models | Days | My own friction per 100 |
+| --- | --- | --- | --- | --- | --- |
+| v1.c | 2 | 10 | Opus 5 | September 15 | 40.0 |
+| 4cd7 | 1 | 8 | Opus 5, Opus 5.5 | September 16 to 25 | 12.5 |
+| 536d | 1 | 20 | Fable 5.1 | September 30 to October 6 | 40.0 |
+| d5ce | 1 | 44 | Fable 5.1, Opus 5.5 | October 1 to 5 | 34.1 |
+| 2bb0 | 2 | 53 | Fable 5.1, Opus 5.5, Sonnet 5.5 | October 13 to 16 | 39.6 |
+| 5985 | 2 | 14 | Sonnet 5.5 | October 26 | 42.9 |
+| 4347 | 3 | 45 | Fable 5.1, Opus 5.5 | November 5 to 6 | 44.4 |
+| 10b5 | 5 | 20 | Opus 5.5 | November 9 to 10 | 30.0 |
+
+My own friction ran 37.9 per 100 in experiment messages and 45.1 in the rest. No single id stands out, and none has enough messages to judge alone.
+
+Two of the ids, 4347 and 10b5, also appeared in early November on a second computer where I use Claude Code from a terminal. So an assignment seems to follow the account and the model, and it is not specific to one machine or one application.
+
+</Band>
+
+<Band theme="dark" spine="3. What went with it" section="3. What went with an experiment">
+
+## 3. What went with an experiment
+
+For each outcome I fit a logistic generalized estimating equation with sessions as clusters, an independence working correlation and robust standard errors (Liang & Zeger, 1986), with a term for experiment status, a term for each model so that every comparison is a model against itself, a B-spline for position in the session and the log of my message length. The friction outcomes are defined in the companion article. My own friction is an interrupt or one of 62 listed phrases in my message. The list-independent outcome is whether Claude conceded or I cut off its next reply, which my wording cannot produce.
+
+<Figure src="/assets/claude-server-experiments/exp_terms.png" alt="A chart of eleven ratios for messages in an experiment against messages in none. My own friction 0.71, friction with concessions counted 0.75, Claude conceding or my cutting it off next 1.01. My own friction in Opus sessions 0.64, in Fable sessions 0.57 with an interval below 1, in Sonnet sessions 0.84. A tool call returning an error 0.94, the harness rejecting a malformed call 0.52 with an interval below 1, Claude editing a file it had not read 1.20, output tokens per reply 1.07, words in Claude's reply 0.95." caption="Figure 2. Messages in an experiment against messages in none, each model compared with itself, with 95% intervals." />
+
+- **My friction** leaned lower in experiment sessions, at 0.71 (0.49 to 1.01) on my own friction and 0.75 (0.49 to 1.13) with concessions counted. The list-independent outcome showed no lean (1.01), though its interval (0.61 to 1.68) is wide enough to hold a lean the size of the other two.
+- **By family**, the lean was largest in Fable sessions (0.57, 0.38 to 0.87), but Fable's experiment messages come from 4 sessions. Opus (0.64, 0.39 to 1.04, 13 sessions) and Sonnet (0.84, 0.51 to 1.39, 4 sessions) lean the same way with intervals that include 1. The counts add to more than 17 because some sessions ran on more than one family.
+- **Claude's tool work.** The odds that a reply held a call the harness (the app's own code that runs Claude's tools) rejected as malformed were lower in experiment sessions (0.52, 0.30 to 0.92; 4.3% of replies against 6.8%). Tool errors (0.94, 0.62 to 1.42), edits to unread files (1.20, 0.74 to 1.94), output tokens per reply (1.07) and the words in a reply (0.95) did not differ by a margin I can measure, and the intervals for errors and unread edits leave room for a moderate change in either direction.
+- **Whole sessions.** Among the 115 sessions with output speed on record and at least three of my messages, the 15 experiment sessions ran 5.5 tokens per second faster once each model is compared with itself (0.6 to 10.3; the raw averages are 92 and 85). A reply is everything Claude did between two of my messages, often several model responses. The median single response in experiment sessions was 172 tokens longer (47 to 298) on a base near 475, about a third longer, while whole replies were not. Calls the harness rejected, counted per 100 calls across 114 such sessions, were 0.12 fewer (0.02 to 0.23) on a base near 0.27.
+
+I ran 14 tests here without correction, and five came in below .05, where chance alone would give about one. None of the five points toward experiment sessions being worse. The five are not independent, since they come from the same 17 sessions, so I would not build anything on any single one.
+
+</Band>
+
+<Band theme="paper" spine="4. A shuffle test" section="4. Is it the experiment or the sessions?">
+
+## 4. Is it the experiment or the sessions?
+
+With 17 experiment sessions, a handful of unusual sessions could produce any of these results. I took each session's main model and shuffled the experiment labels among sessions of the same model, so that each model kept its number of experiment sessions, and refit the friction model 300 times. The shuffled odds ratios ran from 0.71 to 1.42 in the middle 95%, and an estimate as far from 1 as the real 0.71 came up in 16 of the 300. The real lean sits at the edge of what shuffled labels produce, about one time in twenty.
+
+Four reasons for care apply even to that.
+
+- **I was assigned to experiments, and I may have worked differently while in one.** Experiment days were not random days. They fell in particular weeks, on the work I was doing in those weeks, and a model term does not hold the work fixed.
+- **The ids are opaque.** Eight different ids are eight different experiments, possibly testing unrelated things. Pooling them asks whether being in any experiment made a difference, a coarser question than any one experiment was designed to answer.
+- **A latched session may not have seen the change.** An experiment can switch on a feature that a session never touches.
+- **The other computer.** In my CLI sessions on the second computer, over 27 days in November, latched messages had higher friction (2.29 times the odds on that analysis's main friction outcome, 1.31 to 4.00), and every latched message there answered an Opus reply. The two machines share two ids, 4347 and 10b5, both from early November. The CLI set has 324 messages, and in it experiment and model cannot be told apart.
+
+</Band>
+
+<Band theme="dark" spine="5. What this can't tell you" section="5. What this can and can't tell you">
+
+## 5. What this can and can't tell you
+
+You can find out whether a session of yours ran under a server experiment, and you can see your assignment for the next session before you start it. You cannot find out what the experiment is from anything on your computer. An id with no description is enough to separate your sessions into two groups and compare them. It is not enough to say what changed.
+
+In my desktop-app sessions, I could not find anything that was worse in experiment sessions. Friction leaned lower, harness rejections were less frequent, and single responses ran faster and longer. The intervals for tool errors and unread edits still allow a moderate worsening, the results rest on 17 sessions and are uncorrected, and the strongest of them is at the edge of what shuffled labels produce. On my second computer the friction result went the other way, at 2.29 times the odds of friction (1.31 to 4.00), on 324 messages where experiment and model cannot be told apart. If an experiment were reliably making Claude worse for me on this computer, I would expect it in harness rejections, tool errors or speed, and none of the three moved that way.
+
+</Band>
+
+<Band theme="paper" spine="What I took from it" section="What I took from it">
+
+## What I took from it
+
+I started this suspecting that experiments were behind my bad weeks. Since late August I can see every session that ran under a server experiment, and on this computer those sessions had no more friction than the rest. Knowing where the record is has been more useful than any single estimate here. When a session feels off, I can check in a few seconds whether it latched an experiment, and you can too.
+
+If you keep your transcripts, I would like to know whether your experiment sessions look like mine.
+
+</Band>
+
+<ApaReferences>
+
+- Liang, K.-Y., & Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. *Biometrika, 73*(1), 13-22.
+
+</ApaReferences>
