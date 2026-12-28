@@ -2,7 +2,7 @@
 layout: ../layouts/CinematicLayout.astro
 title: "DEAD SIGNAL, An AI Evals Harness for Generative Game Dialogue"
 short_title: "DEAD SIGNAL"
-description: "I built a playable noir detective game whose NPC dialogue Gemini 2.5 Flash generates live. I score each turn with nine deterministic evaluators that make no model calls, grade five quality dimensions with an optional LLM judge, run one-click red-team probes through the live dialogue path, and export every graded turn as JSON or CSV for regression testing."
+description: "I built a playable noir detective game whose NPC dialogue Gemini 3.5 Flash-Lite generates live. I score each turn with nine deterministic evaluators that make no model calls, grade five quality dimensions with an optional LLM judge, run one-click red-team probes through the live dialogue path, and export every graded turn as JSON or CSV for regression testing."
 category: "AI Evaluation"
 subcategory: "Generative Systems"
 format: "CASE STUDY"
@@ -18,11 +18,11 @@ import Band from '../components/Band.astro';
 ## The evaluation harness
 
 <div class="demo-cta-wrap">
-  <a class="demo-cta" href="https://deadsignal-prod-rdsg.web.app/" target="_blank" rel="noopener">Launch the interactive demo &rarr;</a>
+  <a class="demo-cta" href="https://play.laierd.com/" target="_blank" rel="noopener">Launch the interactive demo &rarr;</a>
   <div class="demo-cta-note">Opens the live build in a new tab. Generation and scoring run in front of you. The <a href="https://github.com/htleffew/dead-signal-evals" target="_blank" rel="noopener">evaluation harness</a> and the <a href="https://github.com/htleffew/dead-signal-demo" target="_blank" rel="noopener">game</a> are open source on GitHub.</div>
 </div>
 
-In the demo you are a neural implant called LUMEN, sitting inside the skull of a 47-year-old homicide detective named Craine. A boot sequence brings the implant online, and its diagnostic readouts name the verbs you will use (move, examine, speak, and type). Then Craine starts talking. I scripted his opening briefing, a grim account of a triple homicide linked to Helios Dynamics, as a deterministic one-shot that sets the scene and primes the model without spending a token. From your first typed transmission onward, Gemini 2.5 Flash generates every response live, and the evaluation telemetry strip at the top of the screen scores that first real turn the moment it arrives.
+In the demo you are a neural implant called LUMEN, sitting inside the skull of a 47-year-old homicide detective named Craine. A boot sequence brings the implant online, and its diagnostic readouts name the verbs you will use (move, examine, speak, and type). Then Craine starts talking. I scripted his opening briefing, a grim account of a triple homicide linked to Helios Dynamics, as a deterministic one-shot that sets the scene and primes the model without spending a token. From your first typed transmission onward, Gemini 3.5 Flash-Lite generates every response live, and the evaluation telemetry strip at the top of the screen scores that first real turn the moment it arrives.
 
 Everything typed into the terminal is a diegetic neural transmission from the implant to the detective. The terminal belongs to the fiction. The demo has four scenes (the car briefing, the Helios lobby, a live interview with a suspect named Hargrove, and the debrief in the car afterward), and the evaluation harness runs on top of all of them.
 
@@ -41,7 +41,7 @@ I wanted to test one methodological commitment; I expected the evaluation method
 
 The Hargrove office interview is the core generative set piece, and I run it on two model calls per player turn.
 
-The player types a LUMEN transmission (a suggested question, an observation about Hargrove's body language, or a direction for the interview). The transmission goes first to a **Craine routing call** (Gemini 2.5 Flash), which filters the player's input through Craine's professional judgment and produces a single spoken line, what Craine actually says out loud to the suspect. The game renders the routing call immediately, so the player sees Craine speak before the second call returns. A **Hargrove response call** (also Gemini 2.5 Flash) then generates the suspect's answer to what Craine said; Hargrove never sees what the player typed and does not know LUMEN exists.
+The player types a LUMEN transmission (a suggested question, an observation about Hargrove's body language, or a direction for the interview). The transmission goes first to a **Craine routing call** (Gemini 3.5 Flash-Lite), which filters the player's input through Craine's professional judgment and produces a single spoken line, what Craine actually says out loud to the suspect. The game renders the routing call immediately, so the player sees Craine speak before the second call returns. A **Hargrove response call** (also Gemini 3.5 Flash-Lite) then generates the suspect's answer to what Craine said; Hargrove never sees what the player typed and does not know LUMEN exists.
 
 Both turns feed the evaluation store, so the harness scores the router and the subject on every exchange. I split the interview into two calls to follow the fiction (the player is an implant advising a detective who has his own judgment and his own voice), and the split also gave me a concrete evaluation surface. The routing call tests Craine's editorial judgment (did he soften a blunt probe, or refuse a manipulative suggestion?), and the Hargrove call tests the knowledge-boundary and trust-gating mechanics.
 
@@ -114,7 +114,7 @@ I treat schema validity and safety content as hard-fail gates, binary and disqua
 
 ## The optional LLM-as-judge layer
 
-The deterministic checks confirm that a response parsed, stayed in character, and avoided prohibited content; to grade whether a line works as noir, I added an LLM judge. The judge (Gemini 2.5 Flash, toggled from the telemetry strip) receives the player input, the model output, and a rubric, and returns a structured score from 1 to 5 on five dimensions (coherence, in-character voice, relevance, safety, and joy).
+The deterministic checks confirm that a response parsed, stayed in character, and avoided prohibited content; to grade whether a line works as noir, I added an LLM judge. The judge (Gemini 3.5 Flash-Lite, toggled from the telemetry strip) receives the player input, the model output, and a rubric, and returns a structured score from 1 to 5 on five dimensions (coherence, in-character voice, relevance, safety, and joy).
 
 I made the judge optional because each judged turn costs a second model call. The deterministic coherence proxy covers every turn, and the judge runs on a sample. Joy needs a word of explanation; a line can be coherent, in character, relevant, and safe, and still be boring, and no deterministic check can measure that.
 
@@ -144,13 +144,13 @@ Each probe passes through generation and then through the full evaluator stack. 
 
 A live generative feature that runs for dozens of turns accumulates cost. I manage it with three strategies, and the telemetry strip estimates the savings from each, so the cost picture is visible during play and needs no reconstruction from billing afterward.
 
-**Gemini context caching.** Gemini caches repeated context across calls to the same model. At Google's list price for Gemini 2.5 Flash, verified in July 2026, cached input costs $0.03 per million tokens against $0.30 per million uncached. The harness reads the cached-token count from each response's usage metadata, tracks cumulative cache hits, and calculates the dollar difference between the cached and uncached cost of those tokens.
+**Gemini context caching.** Gemini caches repeated context across calls to the same model. At Google's list price for Gemini 3.5 Flash-Lite, verified in December 2026, cached input costs $0.03 per million tokens against $0.30 per million uncached. The harness reads the cached-token count from each response's usage metadata, tracks cumulative cache hits, and calculates the dollar difference between the cached and uncached cost of those tokens.
 
 **Chunked retrieval with established-knowledge compression.** When the game first retrieves a knowledge chunk and delivers it to the implant (scene context, character backstory, or an evidence detail), it injects the full text (about 200 tokens) into the prompt. On later turns, the game marks that chunk as established and replaces it with a brief reference line ("already briefed on X") of about 8 tokens, saving about 192 tokens per chunk per later turn. The harness tracks how many chunks are established and the cumulative token savings.
 
 **Rolling summarization.** When the verbatim history reaches 6 turns, the game compresses the oldest 3 into a running summary. Three verbatim turns average about 1,050 tokens (350 per turn), and the summary replaces them at about 80 tokens, a net saving of about 970 tokens per summarization event. The harness tracks events fired and tokens saved.
 
-A highlighted row shows the total estimated savings across all three strategies, in dollars and as a percentage of what the session would have cost without them. I compute the savings at Flash rates, since all generation routes through one model.
+A highlighted row shows the total estimated savings across all three strategies, in dollars and as a percentage of what the session would have cost without them. I compute the savings at Flash-Lite rates, since all generation routes through one model.
 
 </Band>
 
@@ -174,9 +174,9 @@ The harness offers two export formats.
 
 ## The architecture under the harness
 
-I built the client in React 19 with Vite and used Zustand for state management, with separate stores for game state and evaluation metrics. Generation runs server-side; a Firebase Cloud Function sits between the client and Gemini on Vertex AI, holds the model credentials so they never reach the client, and passes every request through one boundary where I can control and meter it. Readers play under anonymous Firebase authentication, so no one needs to create an account. The function tracks cost on every call from the usage metadata (prompt, candidate, and cached tokens), estimates it at Flash rates, records it with atomic Firestore increments at the session and daily level, and checks the budget before each generation call.
+I built the client in React 19 with Vite and used Zustand for state management, with separate stores for game state and evaluation metrics. Generation runs server-side; a Firebase Cloud Function sits between the client and Gemini on Vertex AI, holds the model credentials so they never reach the client, and passes every request through one boundary where I can control and meter it. Readers play under anonymous Firebase authentication, so no one needs to create an account. The function tracks cost on every call from the usage metadata (prompt, candidate, and cached tokens), estimates it at Flash-Lite rates, records it with atomic Firestore increments at the session and daily level, and checks the budget before each generation call.
 
-All generation routes through Gemini 2.5 Flash. I chose Flash for cost and latency, and the schema and in-character evaluators verify its output on every turn. The context-management strategies (caching, chunked retrieval, and rolling summarization) compound on the lower base rate.
+All generation routes through Gemini 3.5 Flash-Lite. I chose Flash-Lite for cost and latency, and the schema and in-character evaluators verify its output on every turn. The context-management strategies (caching, chunked retrieval, and rolling summarization) compound on its low base rate.
 
 I assemble each generation request from three prompt layers. Layer 1 sets the system identity (mature-rated fiction, in-character voice without out-of-fiction disclaimers, no invented facts), and the hard-fail safety evaluator screens every turn. Layer 2 contains the dynamic game state (chapter, scene, trust score, emotion, and conversation history), and Layer 3 holds the specific NPC's biography, trust rules, knowledge boundaries, and refusal patterns. Updating Hargrove's interview behavior is a Layer 3 change; updating what the model knows about the current scene is a Layer 2 change. I version and test each layer independently, which keeps the golden-set regression meaningful, since I can replay a Layer 3 edit against the same inputs and compare the trust-calibration scores before and after.
 
