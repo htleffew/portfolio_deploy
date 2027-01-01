@@ -18,8 +18,8 @@ import Band from '../components/Band.astro';
 ## The evaluation harness
 
 <div class="demo-cta-wrap">
-  <a class="demo-cta" href="https://play.laierd.com/" target="_blank" rel="noopener">Launch the interactive demo &rarr;</a>
-  <div class="demo-cta-note">Opens the live build in a new tab. Generation and scoring run in front of you.</div>
+  <a class="demo-cta" href="https://play.laierd.com/" target="_blank" rel="noopener">Play The Hargrove Interview &rarr;</a>
+  <div class="demo-cta-note">The research demo opens in a new tab. Generation and scoring run in front of you.</div>
 </div>
 
 In the demo you are a neural implant called LUMEN, sitting inside the skull of a 47-year-old homicide detective named Craine. A boot sequence brings the implant online, and its diagnostic readouts name the verbs you will use (move, examine, speak, and type). Then Craine starts talking. I scripted his opening briefing, a grim account of a triple homicide linked to Helios Dynamics, as a deterministic one-shot that sets the scene and primes the model without spending a token. From your first typed transmission onward, Gemini 3.5 Flash-Lite generates every response live, and the evaluation telemetry strip at the top of the screen scores that first real turn the moment it arrives.
@@ -32,6 +32,8 @@ I wanted to test one methodological commitment; I expected the evaluation method
 <img src="/assets/dead-signal-ai-evals/car-scene-debrief.jpg" alt="The opening car briefing with the full evaluation telemetry strip running across the top of the screen." />
 <figcaption>The opening car briefing. The evaluation telemetry strip runs across the top of the screen (turns, deterministic pass rules, average latency, tokens, session cost, and cache savings). Craine's scripted briefing plays in the terminal below, and from the first typed transmission onward every turn is scored live.</figcaption>
 </figure>
+
+The demo is called The Hargrove Interview, and I built it for research. I'm now making a full co-op game from it called [Dead Signal: The Fifth Point](https://laierd.com/dead-signal/), where two to six friends play the implant together. They'll join from their phones, each phone will show evidence nobody else can see, and they'll have to talk to each other to solve the whole murder case. The co-op is still in development, and the demo will stay online.
 
 </Band>
 
