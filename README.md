@@ -1,4 +1,4 @@
-# portfolio_deploy — drheatherleffew.com
+# portfolio_deploy: drheatherleffew.com
 
 Production repository and GitHub Pages host for **https://drheatherleffew.com**
 (Dr. Heather Leffew's research portfolio).
@@ -7,11 +7,11 @@ As of June 2026 the site is an **Astro + MDX** application living in [`site/`](s
 Each article is a small `.mdx` file; a shared layout supplies the cinematic
 frame (nav, footer, reading progress, chapter spine, Related Works, next-article
 link). Editing an `.mdx` and pushing to `master` rebuilds and redeploys the live
-site in ~60–90 seconds via GitHub Actions — no manual build, no hand-edited HTML.
+site in 60 to 90 seconds via GitHub Actions, with no manual build, no hand-edited HTML.
 
 ## Scope (public artifact)
 
-This repo is the **public** published site only. Operational tooling, authoring specs,
+The repo is the **public** published site only. Operational tooling, authoring specs,
 design rationale, and raw source material live in the **private** `portfolio_studio` repo
 (and the `academic_publishing` / `medium_publishing` / `synthesis_engine` tool repos). Do
 not add agent guidance, internal notes, or prep material here. See `../AGENTS.md` →
@@ -43,7 +43,7 @@ root were relocated 2026-06-15 to the `academic_publishing` repo and the private
 
 ## Edit or add an article
 
-1. Edit `site/src/pages/<slug>.mdx` — change prose between the `<Band>` tags, or
+1. Edit `site/src/pages/<slug>.mdx`: change prose between the `<Band>` tags, or
    the frontmatter (title, description, category, tags, time).
 2. To add an article, create a new `site/src/pages/<new-slug>.mdx` with the same
    frontmatter shape. The library index, Related Works grid, and next-article
@@ -61,13 +61,18 @@ figures, interactive widgets) and how to build/preview locally.
 `build_type: workflow` with the custom domain `drheatherleffew.com`
 (`site/public/CNAME`). No CNAME or DNS changes are needed to ship.
 
+www.drheatherleffew.com runs separately. The Fly.io app `drheatherleffew-www`
+(`deploy/www/`) sends it to the main address with the same page and query,
+because GitHub would not issue a certificate for www. DNS is at Spaceship. Keep
+the custom domain in GitHub set to `drheatherleffew.com`.
+
 After a deploy, GitHub's edge cache may serve the previous version of an
 already-cached path (the homepage, an old URL) for a few minutes; a hard refresh
 or a `?v=` query parameter bypasses it.
 
 ## History
 
-This repo previously served hand-authored static HTML (one big `.html` per
+The repo previously served hand-authored static HTML (one big `.html` per
 article plus a root design-system tree). In June 2026 all 23 articles were
 migrated to MDX under `site/`, the old HTML/CSS/JS was removed (preserved in git
 history), and the existing Pages workflow was repointed to build the Astro app.

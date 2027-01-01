@@ -1,0 +1,23 @@
+# Sends www.drheatherleffew.com to drheatherleffew.com with the same page and
+# query. GitHub Pages serves the site itself but would not issue a www certificate.
+# Deploy from this folder: flyctl deploy --ha=false
+app = "drheatherleffew-www"
+primary_region = "iad"
+
+[build]
+  image = "caddy:2-alpine"
+
+[[files]]
+  guest_path = "/etc/caddy/Caddyfile"
+  local_path = "Caddyfile"
+
+[http_service]
+  internal_port = 8080
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
