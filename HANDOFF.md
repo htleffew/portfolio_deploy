@@ -4,6 +4,7 @@
 - Path: C:/Users/drhea/estate/apps/portfolio-site
 - Verified state: 17bd70e 2026-10-01 "feat(site): refresh portfolio for behavioral-science audience", deployed by GitHub Actions and verified live (all article URLs return 200). Branch master. Push as the htleffew GitHub account (`gh auth switch -u htleffew`); the HeatherLeffew account gets a 403.
 - drheatherleffew.com and www run on the Fly.io app `drheatherleffew-www` since 2027-01-01 (moved from GitHub Pages); see README.md, How it deploys.
+- Open as of 2027-01-01: the GitHub secret `FLY_API_TOKEN` is not set yet, so a push to master does not publish. Until it is, run `npm run deploy` in `site/`. Remove this line after a push publishes by itself.
 - Voice rules for article prose live in estate lessons LESSON-686 to LESSON-689 (people act, no contrastives, no defensive framing, generous teaching voice with I and you and never we, approach pages carry no employer metrics). Read ai-safety-audit-framework, constitutional-ai-defense, and trajectory-investigation for the house voice before writing.
 - In progress / uncommitted: none, all committed
 
