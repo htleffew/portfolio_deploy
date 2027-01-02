@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { remarkReadingTime } from './src/plugins/remark-reading-time.mjs';
 
-// Custom domain (CNAME) serves at root, so base = '/'.
+// The site is served at the domain root, so base = '/'.
 // Static output; trailing slash so each article lives at /<slug>/ and the
 // runtime path-prefix logic in global_chrome.js resolves projects_index.json
 // at the site root exactly as it does on the current deploy.

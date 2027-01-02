@@ -3,14 +3,13 @@
 - Project: portfolio-site
 - Path: C:/Users/drhea/estate/apps/portfolio-site
 - Verified state: 17bd70e 2026-10-01 "feat(site): refresh portfolio for behavioral-science audience", deployed by GitHub Actions and verified live (all article URLs return 200). Branch master. Push as the htleffew GitHub account (`gh auth switch -u htleffew`); the HeatherLeffew account gets a 403.
-- www.drheatherleffew.com works since 2026-12-31 through the Fly.io app `drheatherleffew-www` (`deploy/www/`); see README.md, How it deploys.
-- Open as of 2026-12-31: GitHub has not issued a new certificate for drheatherleffew.com, so http:// does not switch to https yet. The certificate now in use expires 2027-02-10. When the Pages API shows the certificate as approved, set https_enforced=true.
+- drheatherleffew.com and www run on the Fly.io app `drheatherleffew-www` since 2027-01-01 (moved from GitHub Pages); see README.md, How it deploys.
 - Voice rules for article prose live in estate lessons LESSON-686 to LESSON-689 (people act, no contrastives, no defensive framing, generous teaching voice with I and you and never we, approach pages carry no employer metrics). Read ai-safety-audit-framework, constitutional-ai-defense, and trajectory-investigation for the house voice before writing.
 - In progress / uncommitted: none, all committed
 
 ## Tech
 
-Astro + MDX website for drheatherleffew.com (Netflix AI-Evals). Articles are .mdx files under site/src/pages/; shared frame is CinematicLayout.astro. Deploy: push to master branch, GitHub Actions builds and deploys to Pages in 60-90s via production-deploy.yml. No manual build, no hand-edited HTML.
+Astro + MDX website for drheatherleffew.com (Netflix AI-Evals). Articles are .mdx files under site/src/pages/; shared frame is CinematicLayout.astro. Deploy: push to master branch, GitHub Actions builds and deploys to Fly.io via production-deploy.yml. No manual build, no hand-edited HTML.
 
 ## Open decisions
 

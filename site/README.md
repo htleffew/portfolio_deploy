@@ -33,7 +33,8 @@ link). Editing an `.mdx` and pushing rebuilds and deploys via GitHub Actions in
   Works grid, and next-article link in sync. (Replaces the missing `sync_index.js`.)
 - `public/design_system/**`: copied from `portfolio_deploy`. The CSS `@import`
   chain (`institutional.css` → `tokens.css` + `global_chrome.css`) resolves here.
-- `.github/workflows/deploy.yml`: build + deploy to GitHub Pages on push.
+- `../.github/workflows/production-deploy.yml`: build + deploy to Fly.io on push.
+- `Caddyfile`, `Dockerfile`, `fly.toml`: how Fly serves the built site.
 
 ## Editing an article
 
@@ -83,14 +84,11 @@ npm run preview    # serve the built dist for review
 The project lives at `portfolio_deploy/site/` inside the **htleffew/portfolio_deploy**
 repo and **is the live site at https://drheatherleffew.com**. The repo's
 `.github/workflows/production-deploy.yml` builds `site/` and deploys `site/dist`
-to GitHub Pages (already configured as `build_type=workflow` with the custom
-domain; `site/public/CNAME` keeps `drheatherleffew.com` bound). No CNAME or DNS
-changes were needed; the existing domain and Pages setup are reused.
+to the Fly.io app `drheatherleffew-www`. See the main README, How it deploys.
 
 **To publish an edit:** change a file under `site/src/pages/*.mdx`, commit, and
-push to `master`. The workflow rebuilds and deploys in ~60-90s. After a deploy,
-GitHub's edge cache may serve the previous version of already-cached paths
-(the homepage, old URLs) for a few minutes; a hard refresh or `?v=` query bypasses it.
+push to `master`. The workflow rebuilds and deploys it. Browsers keep a page for
+up to 10 minutes, so a hard refresh may be needed to see the change.
 
 ### Preview locally before pushing
 

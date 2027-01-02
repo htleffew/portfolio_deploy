@@ -1,0 +1,28 @@
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	@www host www.drheatherleffew.com
+	redir @www https://drheatherleffew.com{uri} 301
+
+	respond /up "ok" 200
+
+	header {
+		Access-Control-Allow-Origin *
+		Cache-Control "public, max-age=600"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	encode zstd gzip
+	root * /srv
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

@@ -3,8 +3,7 @@
 // figures, interactive scripts, and design-system CSS/JS are fetched fresh after
 // each deploy instead of being served stale from a browser or CDN cache.
 //
-// GitHub Pages already purges its own CDN on every deploy and serves HTML with a
-// ~10 minute max-age, so PAGES self-heal. Static ASSET filenames do not change
+// The Caddyfile serves everything with a 10 minute max-age, so PAGES self-heal. Static ASSET filenames do not change
 // when their contents do, so without this step a browser that cached an old SVG
 // or JS keeps it until its TTL expires. The per-deploy token closes that gap.
 //

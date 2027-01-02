@@ -1,6 +1,6 @@
 # portfolio_deploy: drheatherleffew.com
 
-Production repository and GitHub Pages host for **https://drheatherleffew.com**
+Production repository for **https://drheatherleffew.com**
 (Dr. Heather Leffew's research portfolio).
 
 As of June 2026 the site is an **Astro + MDX** application living in [`site/`](site/).
@@ -30,10 +30,8 @@ portfolio_deploy/
 │   ├── public/assets/<slug>/  ← per-article figures (SVG/PNG)
 │   ├── scripts/               ← build helpers (gen-index, gen-redirects, verify-build)
 │   └── README.md              ← detailed authoring + build guide
-├── .github/workflows/production-deploy.yml  ← builds site/ → deploys to Pages
-├── internal/plans/           ← planning + migration history
-├── CLAUDE.md / AGENTS.md      ← guidance for AI agents working in this repo
-└── CNAME                      ← drheatherleffew.com
+├── .github/workflows/production-deploy.yml  ← builds site/ → deploys to Fly.io
+└── HANDOFF.md                ← current state and next actions
 ```
 
 The full design-system reference (tokens, the `.band` layout system, the
@@ -56,25 +54,29 @@ figures, interactive widgets) and how to build/preview locally.
 ## How it deploys
 
 `.github/workflows/production-deploy.yml` runs on every push to `master`:
-`cd site && npm install && npm run build && npm run verify`, then uploads
-`site/dist` as the Pages artifact and deploys it. GitHub Pages is configured as
-`build_type: workflow` with the custom domain `drheatherleffew.com`
-(`site/public/CNAME`). No CNAME or DNS changes are needed to ship.
+`cd site && npm install && npm run build && npm run verify`, then releases
+`site/dist` to the Fly.io app `drheatherleffew-www` and checks that the new
+commit is live. The repository secret `FLY_API_TOKEN` can deploy that app only.
+To release from this computer, run `npm run deploy` in `site/`.
 
-www.drheatherleffew.com runs separately. The Fly.io app `drheatherleffew-www`
-(`deploy/www/`) sends it to the main address with the same page and query,
-because GitHub would not issue a certificate for www. DNS is at Spaceship. Keep
-the custom domain in GitHub set to `drheatherleffew.com`.
+The app serves drheatherleffew.com and sends www to it with the same page and
+query (`site/Caddyfile`, `site/fly.toml`, `site/Dockerfile`). Fly renews both
+certificates. DNS is at Spaceship: the A and AAAA records for the main address,
+the www CNAME and the `_acme-challenge` CNAME all point to Fly.
 
-After a deploy, GitHub's edge cache may serve the previous version of an
-already-cached path (the homepage, an old URL) for a few minutes; a hard refresh
-or a `?v=` query parameter bypasses it.
+The site moved from GitHub Pages on 2027-01-01, after GitHub stopped issuing
+its certificate. GitHub Pages stays on, with the custom domain still set, only so
+old `htleffew.github.io/portfolio_deploy` links redirect here. Nothing deploys to
+it now.
+
+Browsers keep a page for up to 10 minutes, so a hard refresh may be needed to
+see a new release.
 
 ## History
 
 The repo previously served hand-authored static HTML (one big `.html` per
 article plus a root design-system tree). In June 2026 all 23 articles were
 migrated to MDX under `site/`, the old HTML/CSS/JS was removed (preserved in git
-history), and the existing Pages workflow was repointed to build the Astro app.
+history), and the deploy workflow was repointed to build the Astro app.
 Old `/<Folder>/<slug>.html` URLs are preserved via redirect stubs the build
-emits. See `internal/plans/active/mdx-migration-plan.md` for the full record.
+emits.
