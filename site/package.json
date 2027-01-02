@@ -13,6 +13,7 @@
     "redirects": "node scripts/gen-redirects.mjs",
     "listings": "node scripts/gen-listings.mjs",
     "verify": "node scripts/verify-build.mjs",
+    "predeploy": "git fetch -q origin && git diff --exit-code --stat origin/master -- .",
     "deploy": "npm run build && npm run verify && flyctl deploy --ha=false --remote-only --wg=false",
     "astro": "astro"
   },

@@ -6,8 +6,8 @@ Production repository for **https://drheatherleffew.com**
 As of June 2026 the site is an **Astro + MDX** application living in [`site/`](site/).
 Each article is a small `.mdx` file; a shared layout supplies the cinematic
 frame (nav, footer, reading progress, chapter spine, Related Works, next-article
-link). Editing an `.mdx` and pushing to `master` rebuilds and redeploys the live
-site in 60 to 90 seconds via GitHub Actions, with no manual build, no hand-edited HTML.
+link). To publish an edit, push it to `master` and run `npm run deploy` in `site/`.
+No HTML is edited by hand.
 
 ## Scope (public artifact)
 
@@ -30,7 +30,7 @@ portfolio_deploy/
 │   ├── public/assets/<slug>/  ← per-article figures (SVG/PNG)
 │   ├── scripts/               ← build helpers (gen-index, gen-redirects, verify-build)
 │   └── README.md              ← detailed authoring + build guide
-├── .github/workflows/production-deploy.yml  ← builds site/ → deploys to Fly.io
+├── .github/workflows/build-check.yml  ← builds and verifies site/ on every push
 └── HANDOFF.md                ← current state and next actions
 ```
 
@@ -46,18 +46,18 @@ root were relocated 2026-06-15 to the `academic_publishing` repo and the private
 2. To add an article, create a new `site/src/pages/<new-slug>.mdx` with the same
    frontmatter shape. The library index, Related Works grid, and next-article
    link pick it up automatically (regenerated from frontmatter at build).
-3. Commit and push to `master`. CI rebuilds and deploys. Done.
+3. Commit and push to `master`, then run `npm run deploy` in `site/` to publish.
 
 See [`site/README.md`](site/README.md) for the authoring rules (MDX gotchas,
 figures, interactive widgets) and how to build/preview locally.
 
 ## How it deploys
 
-`.github/workflows/production-deploy.yml` runs on every push to `master`:
-`cd site && npm install && npm run build && npm run verify`, then releases
-`site/dist` to the Fly.io app `drheatherleffew-www` and checks that the new
-commit is live. The repository secret `FLY_API_TOKEN` can deploy that app only.
-To release from this computer, run `npm run deploy` in `site/`.
+Push to `master`, then run `npm run deploy` in `site/`. It stops if `site/`
+differs from `origin/master`; otherwise it builds, verifies and releases to the
+Fly.io app `drheatherleffew-www`, using the Fly login on Heather's computer. A
+push alone does not publish. `.github/workflows/build-check.yml` builds and
+verifies every push.
 
 The app serves drheatherleffew.com and sends www to it with the same page and
 query (`site/Caddyfile`, `site/fly.toml`, `site/Dockerfile`). Fly renews both

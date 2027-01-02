@@ -8,8 +8,8 @@
 Astro + MDX rebuild of the portfolio article pages. Each article is a small
 `.mdx` file (frontmatter + prose + components). A shared layout owns the frame
 (nav, footer, reading progress, chapter spine, Related Works, next-article
-link). Editing an `.mdx` and pushing rebuilds and deploys via GitHub Actions in
-60 to 90 seconds, with no manual build, no hand-editing giant HTML.
+link). To publish an edit, push it to `master` and run `npm run deploy` here.
+No HTML is edited by hand.
 
 ## How it works
 
@@ -33,14 +33,14 @@ link). Editing an `.mdx` and pushing rebuilds and deploys via GitHub Actions in
   Works grid, and next-article link in sync. (Replaces the missing `sync_index.js`.)
 - `public/design_system/**`: copied from `portfolio_deploy`. The CSS `@import`
   chain (`institutional.css` → `tokens.css` + `global_chrome.css`) resolves here.
-- `../.github/workflows/production-deploy.yml`: build + deploy to Fly.io on push.
+- `../.github/workflows/build-check.yml`: build + verify on push.
 - `Caddyfile`, `Dockerfile`, `fly.toml`: how Fly serves the built site.
 
 ## Editing an article
 
 1. Open `src/pages/<slug>.mdx`.
 2. Edit the prose between the `<Band>` tags, or the frontmatter.
-3. Commit + push. CI rebuilds and deploys. Done.
+3. Commit and push, then run `npm run deploy`.
 
 To add an article: create `src/pages/<new-slug>.mdx` with the same frontmatter
 shape; the index, Related Works, and next-article link pick it up automatically.
@@ -82,12 +82,11 @@ npm run preview    # serve the built dist for review
 ## Deployment (live)
 
 The project lives at `portfolio_deploy/site/` inside the **htleffew/portfolio_deploy**
-repo and **is the live site at https://drheatherleffew.com**. The repo's
-`.github/workflows/production-deploy.yml` builds `site/` and deploys `site/dist`
-to the Fly.io app `drheatherleffew-www`. See the main README, How it deploys.
+repo and **is the live site at https://drheatherleffew.com**. It runs on the Fly.io
+app `drheatherleffew-www`. See the main README, How it deploys.
 
 **To publish an edit:** change a file under `site/src/pages/*.mdx`, commit, and
-push to `master`. The workflow rebuilds and deploys it. Browsers keep a page for
+push to `master`. Then run `npm run deploy`. Browsers keep a page for
 up to 10 minutes, so a hard refresh may be needed to see the change.
 
 ### Preview locally before pushing
@@ -99,16 +98,3 @@ npm run build && npm run preview
 > Note: an earlier private repo `htleffew/portfolio_astro` was created as an
 > interim staging spot and is now **superseded** by `portfolio_deploy/site`.
 > It can be deleted; the canonical source is here.
-
-## Status (2026-06-12) complete and live
-
-- 23 articles migrated to MDX; homepage, library (`projects-repository.html`),
-  about, and gallery ported; figures + interactive widgets + the inline-SVG card
-  thumbnails carried over; `projects_index.json` auto-generated with tags + visuals;
-  old-URL redirect stubs emitted.
-- **Local build & verify:** 23 article pages + landing pages, 0 errors; frame
-  contract + no broken asset refs + content parity ≥85% per article.
-- **CI:** `production-deploy.yml` build + deploy jobs both green; live on
-  `drheatherleffew.com` (verified: article pages, homepage with new `/slug/` links,
-  figures, redirects).
-- See `portfolio_deploy/internal/plans/active/mdx-migration-plan.md` for full detail.
